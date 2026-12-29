@@ -3,7 +3,7 @@
 @inject IStringLocalizer<SharedTexts> Texts
 
 <MudSelect T="ulong" MultiSelection="true" SelectedValues="Value" SelectedValuesChanged="ChangeAsync"
-           Label="@(Label ?? Texts["Roles"])" Variant="Variant.Outlined" Disabled="Disabled"
+           Label="@(Label ?? Texts["Roles"])" Variant="Variant.Outlined" Margin="Margin.Dense" Disabled="Disabled"
            MultiSelectionTextFunc="@(_ => string.Join(", ", Value.Select(GetName)))"
            HelperText="@(_roles.Count == 0 ? Texts["Roles.None"].Value : null)">
   @foreach (var role in _roles)

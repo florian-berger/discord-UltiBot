@@ -167,7 +167,12 @@ html:not([data-theme="dark"]) .if-theme-dark { display: none; }
 .unavailable { opacity: .65; }
 .form-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
 .form-row > .mud-input-control, .form-row > .mud-select, .form-row > .mud-autocomplete, .form-row > p { flex: 1 1 240px; }
-.form-row > .mud-button-root { margin-top: 10px; }
+/* The same height and position as compact inputs, which leave 8px above them for the label. */
+.form-row > .mud-button-root { height: 40px; margin-top: 8px; }
+.danger-zone > .form-row { align-items: center; }
+.danger-zone > .form-row > .mud-button-root { margin-top: 0; }
+/* The counter below a text field stays on one line next to a long help text. */
+.mud-input-helper-text .ms-auto { flex: none; padding-left: 12px; white-space: nowrap; }
 .danger-zone { border-color: var(--mud-palette-error) !important; }
 .role-color {
   display: inline-block;

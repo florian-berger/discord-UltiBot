@@ -13,8 +13,8 @@
     <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Settings.Profile"]</MudText>
     <div class="form-row">
       <MudTextField @bind-Value="_nickname" Label="@Texts["Settings.Name"]" Variant="Variant.Outlined"
-                    MaxLength="BotProfileService.MaxNicknameLength" Placeholder="@Bot.Name" Immediate="true"
-                    Disabled="@(_saving || !_canChangeNickname)"
+                    Margin="Margin.Dense" MaxLength="BotProfileService.MaxNicknameLength" Placeholder="@Bot.Name"
+                    Immediate="true" Disabled="@(_saving || !_canChangeNickname)"
                     HelperText="@Texts[_canChangeNickname ? "Settings.Name.Help" : "Settings.Name.NoPermission"]" />
       <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_saving || !_canChangeNickname)"
                  OnClick="@(() => SaveAsync(actor => Profile.SetNicknameAsync(actor, _nickname)))">
@@ -22,9 +22,10 @@
       </MudButton>
     </div>
     <div class="form-row mt-4">
-      <MudTextField @bind-Value="_aboutMe" Label="@Texts["Settings.AboutMe"]" Variant="Variant.Outlined" Lines="4"
-                    Counter="BotProfileService.MaxAboutMeLength" MaxLength="BotProfileService.MaxAboutMeLength"
-                    Immediate="true" Disabled="_saving" HelperText="@Texts["Settings.AboutMe.Help"]" />
+      <MudTextField @bind-Value="_aboutMe" Label="@Texts["Settings.AboutMe"]" Variant="Variant.Outlined"
+                    Margin="Margin.Dense" Lines="4" Counter="BotProfileService.MaxAboutMeLength"
+                    MaxLength="BotProfileService.MaxAboutMeLength" Immediate="true" Disabled="_saving"
+                    HelperText="@Texts["Settings.AboutMe.Help"]" />
       <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_saving"
                  OnClick="@(() => SaveAsync(actor => Profile.SetAboutMeAsync(actor, _aboutMe)))">
         @Texts["Save"]
@@ -36,7 +37,7 @@
     <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Settings.Region"]</MudText>
     <div class="form-row">
       <MudSelect T="string" @bind-Value="_language" Label="@Texts["Settings.Language"]" Variant="Variant.Outlined"
-                 Disabled="_saving" HelperText="@Texts["Settings.Language.Help"]"
+                 Margin="Margin.Dense" Disabled="_saving" HelperText="@Texts["Settings.Language.Help"]"
                  ToStringFunc="@(code => SupportedLanguages.Find(code)?.NativeName ?? "")">
         @foreach (var language in SupportedLanguages.All)
         {
@@ -44,8 +45,9 @@
         }
       </MudSelect>
       <MudAutocomplete T="string" @bind-Value="_timeZone" Label="@Texts["Settings.TimeZone"]" Strict="true"
-                       Variant="Variant.Outlined" SearchFunc="SearchTimeZones" MaxItems="null" Disabled="_saving"
-                       HelperText="@Texts["Settings.TimeZone.Help"]" ResetValueOnEmptyText="false" />
+                       Variant="Variant.Outlined" Margin="Margin.Dense" SearchFunc="SearchTimeZones"
+                       MaxItems="null" Disabled="_saving" HelperText="@Texts["Settings.TimeZone.Help"]"
+                       ResetValueOnEmptyText="false" />
       <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_saving"
                  OnClick="@(() => SaveAsync(actor => Settings.UpdateAsync(actor, _language, _timeZone ?? "")))">
         @Texts["Save"]
