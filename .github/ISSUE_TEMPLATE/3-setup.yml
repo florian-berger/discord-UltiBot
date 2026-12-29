@@ -1,0 +1,67 @@
+name: Help with the setup
+description: The bot does not start, or the website or login does not work on your server
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The README has a section *If something does not work* with the most common problems.
+
+        Never include tokens or the content of your `.env`. If a token became public, reset it right away.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What does not work?
+      description: Which step of the README are you at, and what did you already try?
+    validations:
+      required: true
+
+  - type: textarea
+    id: status
+    attributes:
+      label: Status of the containers
+      description: The output of `docker compose ps`
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: |
+        The last lines of `docker compose logs app`. The app names every wrong setting there. Please check them for names and other private data first.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Compose version
+      description: "`docker compose version` shows the version."
+      placeholder: Debian 13, Compose 2.40.3
+    validations:
+      required: true
+
+  - type: dropdown
+    id: proxy
+    attributes:
+      label: Reverse proxy
+      options:
+        - No reverse proxy
+        - nginx proxy manager
+        - nginx
+        - Caddy
+        - Traefik
+        - Another one
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes to the Compose files
+      description: For example your `compose.override.yaml`, without passwords.
+      render: yaml

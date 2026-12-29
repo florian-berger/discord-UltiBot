@@ -1,0 +1,74 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Is it a security problem?** Then please do not report it here, but use *Security > Report a vulnerability*.
+
+        Never include tokens or the content of your `.env`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Also describe what you expected instead. Screenshots help, but hide names that should not be public.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be reproduced?
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Announcements
+        - Raffles
+        - RSS reader
+        - Twitch
+        - Login, servers, permissions or settings
+        - Setup, update or backup
+        - Texts or translation
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: On the website or in Discord?
+      multiple: true
+      options:
+        - Website
+        - Slash command or button in Discord
+        - Message posted by the bot
+        - None of these
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom of every page of the website.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or operating system
+      description: The browser for problems with the website, the operating system for problems with the setup.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: |
+        If you run the bot yourself: the relevant lines of `docker compose logs app`. Please check them for names and other private data first.
+      render: text

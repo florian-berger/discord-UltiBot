@@ -1,0 +1,47 @@
+name: Feature or module request
+description: Suggest an improvement, a new module or a new language
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you suggest?
+      options:
+        - Improvement of an existing module
+        - New module
+        - New language
+        - Improvement of the website, setup or something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need it for?
+      description: Describe the situation, not only the solution. There may be an even better one.
+      placeholder: On our server, we often ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: How should it work?
+      description: |
+        For a new module, for example: What does the bot post, and when? What can be set on the website, and which slash commands are there? Which other service does it need?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: How do you solve it today? Do you know another bot that does it well?
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      description: CONTRIBUTING.md explains how to write a module and how to add a language.
+      options:
+        - label: I would like to implement this myself
