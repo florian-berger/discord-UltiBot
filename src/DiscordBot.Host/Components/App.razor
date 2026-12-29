@@ -1,3 +1,4 @@
+@inject WebsiteBranding Branding
 @inject IStringLocalizer<WebTexts> Texts
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="@Theme">
@@ -9,7 +10,14 @@
   {
     <meta name="robots" content="noindex" />
   }
-  <link rel="icon" type="image/svg+xml" href="@Assets["favicon.svg"]" />
+  @if (Branding.FindImage() is { IsAvatar: false } image)
+  {
+    <link rel="icon" href="@image.Url" />
+  }
+  else
+  {
+    <link rel="icon" type="image/svg+xml" href="@Assets["favicon.svg"]" />
+  }
   <link rel="stylesheet" href="@Assets["_content/MudBlazor/MudBlazor.min.css"]" />
   <link rel="stylesheet" href="@Assets["site.css"]" />
   <ThemeStyles IsDark="false" Media="all" />

@@ -492,3 +492,4 @@ $RECYCLE.BIN/
 !.env.example
 compose.override.yaml
 /legal/*.md
+/branding/

@@ -1,11 +1,11 @@
 @page "/"
-@inject IBotIdentity Bot
+@inject WebsiteBranding Branding
 @inject IOptions<BotOptions> Options
 @inject ModuleRegistry Registry
 @inject ModuleTexts ModuleTexts
 @inject IStringLocalizer<WebTexts> Texts
 
-<PageTitle>@_name</PageTitle>
+<PageTitle>@Branding.Name</PageTitle>
 <HeadContent><meta name="description" content="@Texts["Home.Intro"]" /></HeadContent>
 
 @if (Login == "failed")
@@ -14,11 +14,8 @@
 }
 
 <section class="hero">
-  @if (Bot.AvatarUrl is { } avatar)
-  {
-    <img src="@avatar" alt="" width="128" height="128" />
-  }
-  <h1>@_name</h1>
+  <WebsiteLogo Size="128" />
+  <h1>@Branding.Name</h1>
   <p>@Texts["Home.Intro"]</p>
   <div class="hero-buttons">
     <AuthorizeView>
@@ -50,14 +47,10 @@
 }
 
 @code {
-  private string _name = "";
   private IReadOnlyList<RegisteredModule> _modules = [];
 
   [SupplyParameterFromQuery] private string? Login { get; set; }
 
-  protected override void OnInitialized()
-  {
-    _name = Bot.Name ?? "Discord Bot";
+  protected override void OnInitialized() =>
     _modules = [.. Registry.All.Where(module => module.Availability.IsAvailable)];
-  }
 }

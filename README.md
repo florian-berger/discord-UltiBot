@@ -102,6 +102,21 @@ If your website is public, copy the templates from [legal/examples](legal/exampl
 
 Also enter the address of the privacy policy, for example `https://bot.example.com/privacy`, in the Discord Developer Portal under *General Information*.
 
+### Name and image of the website
+
+The website uses the name and picture of your bot in Discord. You can use your own instead. The image then also becomes the icon in the browser tab, where a square one looks best.
+
+1. Put the image into the `branding` folder next to `compose.yaml`. PNG, JPG, WebP, GIF and SVG are possible.
+2. Set both values in `.env`. One of them alone is possible as well:
+
+   ```shell
+   WEBSITE_NAME="My website"
+   WEBSITE_IMAGE=logo.png
+   ```
+3. Run `docker compose up -d` again. If you replace the image later under the same name, no restart is needed.
+
+`WEBSITE_IMAGE` can also be an address starting with `https://`. Visitors then load the image from that server, which receives their IP address.
+
 ### Admin dashboard
 
 As the operator, you can open a page with numbers about the whole installation: servers, logins, feeds, raffles, streamers and the database. It shows no names of servers, and it gives you no additional permissions on them.
@@ -139,7 +154,7 @@ You need three things:
   docker compose cp db:/tmp/backup.sql backup.sql
   ```
 - **`.env`.** Keep it in a different place than the database. Together, they would reveal the Discord tokens of the logged-in users.
-- **The `legal` folder** and `compose.override.yaml`, if you use them.
+- **The folders `legal` and `branding`** and `compose.override.yaml`, if you use them.
 
 To restore the database, for example on a new machine, put `backup.sql` next to `compose.yaml`. **This replaces all current data:**
 

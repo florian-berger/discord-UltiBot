@@ -40,6 +40,67 @@ public sealed class WebsiteTests(PostgreSqlFixture database)
     }
 
     [Fact]
+    public async Task Name_and_picture_of_the_bot_are_used_without_own_values()
+    {
+        await using var bot = await TestBot.StartAsync(database);
+        bot.Discord.AvatarUrl = "https://cdn.example.com/avatar.png";
+        using var browser = bot.CreateBrowser();
+
+        var (_, html) = await OpenAsync(browser, "/");
+
+        Assert.Contains("<h1>Test bot</h1>", html);
+        Assert.Contains("class=\"avatar\" src=\"https://cdn.example.com/avatar.png\"", html);
+        Assert.Matches("<link rel=\"icon\" type=\"image/svg\\+xml\" href=\"favicon[^\"]*\\.svg\"", html);
+        Assert.Equal(HttpStatusCode.NotFound, (await OpenAsync(browser, "/branding/image")).Status);
+    }
+
+    [Fact]
+    public async Task The_operator_can_choose_name_and_image_of_the_website()
+    {
+        await using var bot = new TestBot(await database.CreateDatabaseAsync(), allowNewGuilds: true, encryptionKey: 0)
+        {
+            WebsiteName = "My <website>",
+            WebsiteImage = "logo.png",
+        };
+        bot.Discord.AvatarUrl = "https://cdn.example.com/avatar.png";
+        using var browser = bot.CreateBrowser();
+
+        // As long as the file is missing, the picture of the bot is shown.
+        Assert.Contains("avatar.png", (await OpenAsync(browser, "/")).Html);
+
+        await File.WriteAllBytesAsync(Path.Combine(bot.BrandingDirectory, "logo.png"), [1, 2, 3]);
+        await File.WriteAllBytesAsync(Path.Combine(bot.BrandingDirectory, "other.png"), [4]);
+        var html = await browser.GetStringAsync("/");
+        Assert.Contains("<h1>My &lt;website&gt;</h1>", html);
+        Assert.Contains("<title>My &lt;website&gt;</title>", html);
+        Assert.DoesNotContain("Test bot", html);
+        Assert.DoesNotContain("avatar", html);
+        Assert.Contains("src=\"/branding/image?v=", html);
+        Assert.Contains("<link rel=\"icon\" href=\"/branding/image?v=", html);
+        Assert.DoesNotContain("favicon", html);
+
+        using var image = await browser.GetAsync("/branding/image");
+        Assert.Equal("image/png", image.Content.Headers.ContentType!.MediaType);
+        Assert.Equal([1, 2, 3], await image.Content.ReadAsByteArrayAsync());
+        Assert.Equal(HttpStatusCode.NotFound, (await OpenAsync(browser, "/branding/other.png")).Status);
+    }
+
+    [Fact]
+    public async Task The_image_of_the_website_can_be_an_address()
+    {
+        await using var bot = new TestBot(await database.CreateDatabaseAsync(), allowNewGuilds: true, encryptionKey: 0)
+        {
+            WebsiteImage = "https://example.com/logo.png",
+        };
+        using var browser = bot.CreateBrowser();
+
+        var (_, html) = await OpenAsync(browser, "/");
+
+        Assert.Contains("src=\"https://example.com/logo.png\"", html);
+        Assert.Contains("<h1>Test bot</h1>", html);
+    }
+
+    [Fact]
     public async Task Every_dashboard_page_requires_a_login()
     {
         await using var bot = await TestBot.StartAsync(database);

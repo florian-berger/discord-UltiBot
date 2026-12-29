@@ -16,7 +16,7 @@
     <value>Startseite</value>
   </data>
   <data name="Home.Intro" xml:space="preserve">
-    <value>Ein modularer Bot für deinen Discord-Server. Verwalte alles auf der Website oder mit Slash-Befehlen.</value>
+    <value>Ein modularer Bot für deinen Discord-Server, der selbst gehostet werden kann. Verwalte alles auf der Website oder mit Slash-Befehlen.</value>
   </data>
   <data name="Home.Features" xml:space="preserve">
     <value>Funktionen</value>

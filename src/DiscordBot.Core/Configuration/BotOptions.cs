@@ -22,6 +22,13 @@ public sealed class BotOptions
     public string DefaultTimeZone { get; set; } = "UTC";
     public string DefaultLanguage { get; set; } = "en";
     public string? SourceCodeUrl { get; set; }
+
+    /// <summary>Name of the public website. Default: the name of the bot.</summary>
+    public string? WebsiteName { get; set; }
+
+    /// <summary>An https address, or a file in the folder "branding". Default: the picture of the bot.</summary>
+    public string? WebsiteImage { get; set; }
+
     /// <summary>The same on all servers, because Discord has one status per connection.</summary>
     public string? StatusText { get; set; }
 

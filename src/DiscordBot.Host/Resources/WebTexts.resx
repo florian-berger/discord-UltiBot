@@ -16,7 +16,7 @@
     <value>Home</value>
   </data>
   <data name="Home.Intro" xml:space="preserve">
-    <value>A modular bot for your Discord server. Manage everything on the website or with slash commands.</value>
+    <value>A modular bot for your Discord server that can be self-hosted. Manage everything on the website or with slash commands.</value>
   </data>
   <data name="Home.Features" xml:space="preserve">
     <value>Features</value>

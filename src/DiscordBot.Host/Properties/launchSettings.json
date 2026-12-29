@@ -6,7 +6,8 @@
       "applicationUrl": "http://localhost:8080",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "Bot__LegalDirectory": "../../legal"
+        "Bot__LegalDirectory": "../../legal",
+        "Bot__BrandingDirectory": "../../branding"
       }
     }
   }

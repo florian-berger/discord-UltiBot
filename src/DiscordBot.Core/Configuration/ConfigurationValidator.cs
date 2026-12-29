@@ -16,6 +16,10 @@ public static class ConfigurationValidator
 
     private const int MaxStatusTextLength = 128;
 
+    private const int MaxWebsiteNameLength = 100;
+
+    private static readonly string[] _imageTypes = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"];
+
     private static readonly string[] _logLevels =
         ["Verbose", "Debug", "Information", "Warning", "Error", "Fatal"];
 
@@ -42,6 +46,11 @@ public static class ConfigurationValidator
         Optional("DEFAULT_LANGUAGE", "Bot:DefaultLanguage",
             value => SupportedLanguages.All.Any(language => language.Code == value),
             $"must be one of: {string.Join(", ", SupportedLanguages.All.Select(language => language.Code))}");
+        Optional("WEBSITE_NAME", "Bot:WebsiteName", value => value.Length <= MaxWebsiteNameLength,
+            $"must not be longer than {MaxWebsiteNameLength} characters");
+        Optional("WEBSITE_IMAGE", "Bot:WebsiteImage", value => string.IsNullOrWhiteSpace(value) || IsImage(value),
+            "must be an https address or the name of a file in the folder 'branding', without a path; "
+            + $"possible types: {string.Join(", ", _imageTypes)}");
         Optional("BOT_STATUS_TEXT", "Bot:StatusText", value => value.Length <= MaxStatusTextLength,
             $"must not be longer than {MaxStatusTextLength} characters");
         Optional("BOT_STATUS_ACTIVITY", "Bot:StatusActivity",
@@ -136,6 +145,13 @@ public static class ConfigurationValidator
     private static bool IsBaseUrl(string value) =>
         TryGetHttpUrl(value, out var url) && url.PathAndQuery == "/" && url.Fragment.Length == 0
         && url.UserInfo.Length == 0;
+
+    // The website does not load images without encryption.
+    private static bool IsImage(string value) =>
+        TryGetHttpUrl(value, out var url)
+            ? url.Scheme == Uri.UriSchemeHttps
+            : value.IndexOfAny(['/', '\\', ':']) < 0
+                && _imageTypes.Contains(Path.GetExtension(value), StringComparer.OrdinalIgnoreCase);
 
     private static bool IsIanaTimeZone(string value) =>
         TimeZoneInfo.TryFindSystemTimeZoneById(value, out var timeZone) && timeZone.HasIanaId;

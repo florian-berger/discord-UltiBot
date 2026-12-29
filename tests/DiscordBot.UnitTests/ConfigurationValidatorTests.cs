@@ -71,6 +71,12 @@ public sealed class ConfigurationValidatorTests
     [InlineData("Bot:SuperUserIds", "123,name", "SUPER_USER_IDS")]
     [InlineData("Bot:SuperUserIds", "0", "SUPER_USER_IDS")]
     [InlineData("Bot:StatusActivity", "1", "BOT_STATUS_ACTIVITY")]
+    [InlineData("Bot:WebsiteImage", "http://example.com/logo.png", "WEBSITE_IMAGE")]
+    [InlineData("Bot:WebsiteImage", "../.env", "WEBSITE_IMAGE")]
+    [InlineData("Bot:WebsiteImage", "../logo.png", "WEBSITE_IMAGE")]
+    [InlineData("Bot:WebsiteImage", "/app/logo.png", "WEBSITE_IMAGE")]
+    [InlineData("Bot:WebsiteImage", "C:\\logo.png", "WEBSITE_IMAGE")]
+    [InlineData("Bot:WebsiteImage", "notes.txt", "WEBSITE_IMAGE")]
     public void Rejects_invalid_values(string key, string value, string variable)
     {
         var settings = ValidSettings();
@@ -88,6 +94,10 @@ public sealed class ConfigurationValidatorTests
     [InlineData("Bot:DefaultLanguage", "de")]
     [InlineData("Bot:SourceCodeUrl", "")]
     [InlineData("Bot:StatusText", "")]
+    [InlineData("Bot:WebsiteName", "")]
+    [InlineData("Bot:WebsiteImage", "")]
+    [InlineData("Bot:WebsiteImage", "My logo.PNG")]
+    [InlineData("Bot:WebsiteImage", "https://example.com/logo?size=128")]
     [InlineData("Bot:StatusActivity", "watching")]
     [InlineData("Serilog:MinimumLevel:Default", "Debug")]
     public void Accepts_valid_values(string key, string value)

@@ -20,6 +20,8 @@ services:
       Bot__DefaultTimeZone: ${DEFAULT_TIME_ZONE:-UTC}
       Bot__DefaultLanguage: ${DEFAULT_LANGUAGE:-en}
       Bot__SourceCodeUrl: ${SOURCE_CODE_URL:-https://github.com/florian-berger/discord-UltiBot}
+      Bot__WebsiteName: ${WEBSITE_NAME:-}
+      Bot__WebsiteImage: ${WEBSITE_IMAGE:-}
       Bot__SuperUserIds: ${SUPER_USER_IDS:-}
       Bot__StatusText: ${BOT_STATUS_TEXT:-}
       Bot__StatusActivity: ${BOT_STATUS_ACTIVITY:-Custom}
@@ -37,6 +39,8 @@ services:
     volumes:
       # Legal notice and privacy policy
       - ./legal:/app/legal:ro
+      # Image of the website, see WEBSITE_IMAGE
+      - ./branding:/app/branding:ro
     healthcheck:
       test: ["CMD", "dotnet", "DiscordBot.Host.dll", "--healthcheck"]
       interval: 30s

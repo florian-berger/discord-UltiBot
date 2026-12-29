@@ -39,6 +39,7 @@ public static class WebsiteSetup
         services.AddSingleton<TextPlaceholders>();
         services.AddSingleton<MarkdownRenderer>();
         services.AddSingleton<LegalTexts>();
+        services.AddSingleton<WebsiteBranding>();
         services.AddSingleton<AuditFormatter>();
         services.AddScoped<DashboardState>();
 
@@ -79,12 +80,15 @@ public static class WebsiteSetup
         app.MapAuthenticationEndpoints();
         app.MapInstallEndpoints();
         app.MapLanguageEndpoint();
+        app.MapGet(WebsiteBranding.ImagePath,
+            (HttpContext context, WebsiteBranding branding) => branding.GetImageFile(context));
         app.MapRazorComponents<App>()
             // The policy above is stricter than Blazor's own header, which would replace it.
             .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = null)
             .AddAdditionalAssemblies(GetPageAssemblies(app.Services.GetRequiredService<ModuleRegistry>()));
 
         app.Services.GetRequiredService<LegalTexts>().WarnIfMissing();
+        app.Services.GetRequiredService<WebsiteBranding>().WarnIfMissing();
     }
 
     /// <summary>Modules bring their own pages. Those of unavailable modules cannot be opened.</summary>

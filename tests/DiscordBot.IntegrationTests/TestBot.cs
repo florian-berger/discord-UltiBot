@@ -52,10 +52,13 @@ public sealed class TestBot(string connectionString, bool allowNewGuilds, byte e
 
     /// <summary>As entered by the operator.</summary>
     public string SuperUserIds { get; init; } = "";
+    public string WebsiteName { get; init; } = "";
+    public string WebsiteImage { get; init; } = "";
 
     public MutableTime Time { get; } = new();
     public RecordingLifecycle Lifecycle { get; } = new();
     public string LegalDirectory { get; } = Directory.CreateTempSubdirectory("discord-bot-legal").FullName;
+    public string BrandingDirectory { get; } = Directory.CreateTempSubdirectory("discord-bot-branding").FullName;
 
     public static async Task<TestBot> StartAsync(PostgreSqlFixture database, bool allowNewGuilds = true) =>
         await StartAsync(await database.CreateDatabaseAsync(), allowNewGuilds);
@@ -105,9 +108,12 @@ public sealed class TestBot(string connectionString, bool allowNewGuilds, byte e
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        if (disposing && Directory.Exists(LegalDirectory))
+        foreach (var directory in new[] { LegalDirectory, BrandingDirectory })
         {
-            Directory.Delete(LegalDirectory, recursive: true);
+            if (disposing && Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
         }
     }
 
@@ -127,6 +133,9 @@ public sealed class TestBot(string connectionString, bool allowNewGuilds, byte e
         builder.UseSetting("Bot:SuperUserIds", SuperUserIds);
         builder.UseSetting("Bot:SourceCodeUrl", "https://example.com/source");
         builder.UseSetting("Bot:LegalDirectory", LegalDirectory);
+        builder.UseSetting("Bot:BrandingDirectory", BrandingDirectory);
+        builder.UseSetting("Bot:WebsiteName", WebsiteName);
+        builder.UseSetting("Bot:WebsiteImage", WebsiteImage);
         // Compose passes empty values if nothing is configured.
         builder.UseSetting("Twitch:ClientId", HasTwitch ? "twitch-id" : "");
         builder.UseSetting("Twitch:ClientSecret", HasTwitch ? "twitch-secret" : "");
@@ -155,7 +164,7 @@ public sealed class TestBot(string connectionString, bool allowNewGuilds, byte e
 public sealed class FakeDiscord : IGuildSource, IGuildActions, IBotIdentity, ICommandSender, IGatewayStatus
 {
     public string? Name => "Test bot";
-    public string? AvatarUrl => null;
+    public string? AvatarUrl { get; set; }
 
     public bool IsConnected { get; set; }
 

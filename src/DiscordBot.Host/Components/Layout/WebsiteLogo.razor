@@ -1,0 +1,11 @@
+@* The image of the website. Own images keep their shape, the picture of the bot is a circle as in Discord. *@
+@inject WebsiteBranding Branding
+
+@if (Branding.FindImage() is { } image)
+{
+  <img class="@(image.IsAvatar ? "avatar" : null)" src="@image.Url" alt="" height="@Size" />
+}
+
+@code {
+  [Parameter, EditorRequired] public int Size { get; set; }
+}

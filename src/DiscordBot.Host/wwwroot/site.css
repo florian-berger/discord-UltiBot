@@ -20,7 +20,8 @@ body {
 }
 .site-header a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.1rem; }
-.brand img, .hero img { border-radius: 50%; }
+.brand img, .hero img { max-width: 100%; object-fit: contain; }
+.brand .avatar, .hero .avatar { border-radius: 50%; }
 .header-tools { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 
 .header-button {
