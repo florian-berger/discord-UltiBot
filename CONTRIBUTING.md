@@ -7,6 +7,7 @@ Bug reports, translations, new modules and improvements are welcome. For larger 
 Contributions are published under the license of the project, the [AGPL-3.0](LICENSE).
 
 - [Before a pull request](#before-a-pull-request)
+- [Using AI](#using-ai)
 - [Where things are](#where-things-are)
 - [Rules for the code](#rules-for-the-code)
 - [Writing a module](#writing-a-module)
@@ -29,6 +30,16 @@ dotnet test --solution DiscordBot.slnx               # needs Docker, but no conn
 - Texts must exist in all languages. If you do not speak one of them, write that in the pull request.
 - New packages need a license from [allowed-licenses.json](.github/allowed-licenses.json). Their versions are in `Directory.Packages.props`.
 - Never commit tokens or your `.env`.
+
+## Using AI
+
+You may use AI tools for your contribution, but only if you understand what the result does and why.
+
+- **You are responsible for everything you commit**, no matter who or what wrote it. This includes errors, security problems and the licenses of copied code.
+- Read and test the changes yourself before you open a pull request.
+- Be ready to explain your changes and to answer questions about them in the review.
+
+Pull requests whose authors cannot explain them may be closed.
 
 ## Where things are
 
