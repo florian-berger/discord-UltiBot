@@ -16,6 +16,14 @@ public sealed record RenewedToken(
     [property: JsonPropertyName("refresh_token")] string RefreshToken,
     [property: JsonPropertyName("expires_in")] int ExpiresIn);
 
+/// <summary>Discord has received too many requests.</summary>
+/// <param name="retryAfter">Null if Discord does not say how long to wait.</param>
+public sealed class DiscordRateLimitException(TimeSpan? retryAfter)
+    : HttpRequestException("Discord has received too many requests", null, HttpStatusCode.TooManyRequests)
+{
+    public TimeSpan? RetryAfter { get; } = retryAfter;
+}
+
 /// <summary>Requests on behalf of website users. All methods throw if Discord cannot be reached.</summary>
 public sealed class DiscordUserApi(IHttpClientFactory clients, IOptions<DiscordOptions> options)
 {
@@ -34,6 +42,11 @@ public sealed class DiscordUserApi(IHttpClientFactory clients, IOptions<DiscordO
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
             return null;
+        }
+
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        {
+            throw new DiscordRateLimitException(response.Headers.RetryAfter?.Delta);
         }
 
         response.EnsureSuccessStatusCode();

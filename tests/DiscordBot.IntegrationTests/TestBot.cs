@@ -309,10 +309,15 @@ public sealed class FakePublisher : IDiscordPublisher
 public sealed class FakeDiscordUserApi : HttpMessageHandler
 {
     private int _tokens;
+    private int _guildsRequests;
 
     public string Guilds { get; set; } = "[]";
     public HttpStatusCode TokenStatus { get; set; } = HttpStatusCode.OK;
     public HttpStatusCode GuildsStatus { get; set; } = HttpStatusCode.OK;
+    public TimeSpan? RetryAfter { get; set; }
+
+    /// <summary>How often the servers of the user were requested.</summary>
+    public int GuildsRequests => _guildsRequests;
 
     /// <summary>The refresh tokens in the order of their use.</summary>
     public List<string> UsedRefreshTokens { get; } = [];
@@ -339,7 +344,12 @@ public sealed class FakeDiscordUserApi : HttpMessageHandler
             case "/api/v10/users/@me":
                 return Json(HttpStatusCode.OK, """{"id":"1","username":"user","global_name":"Test User","avatar":null}""");
             case "/api/v10/users/@me/guilds":
-                return Json(GuildsStatus, Guilds);
+                Interlocked.Increment(ref _guildsRequests);
+                // Long enough for simultaneous requests to overlap.
+                await Task.Delay(50, cancellationToken);
+                var response = Json(GuildsStatus, Guilds);
+                response.Headers.RetryAfter = RetryAfter is { } delay ? new(delay) : null;
+                return response;
             default:
                 return new HttpResponseMessage(HttpStatusCode.NotFound);
         }

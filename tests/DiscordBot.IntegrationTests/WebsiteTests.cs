@@ -132,6 +132,63 @@ public sealed class WebsiteTests(PostgreSqlFixture database)
     }
 
     [Fact]
+    public async Task Discord_is_asked_for_the_servers_of_a_user_only_once_a_minute()
+    {
+        await using var bot = await TestBot.StartAsync(database);
+        await bot.JoinAsync();
+        bot.UserApi.Guilds = $"[{FakeDiscordUserApi.Guild(100, "Managed", GuildPermission.ManageGuild)}]";
+        using var browser = await bot.LogInAsync();
+        var before = bot.UserApi.GuildsRequests;
+
+        // The header and the page need the list at the same time, here even in several tabs.
+        await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => OpenAsync(browser, "/dashboard")));
+        Assert.Equal(before + 1, bot.UserApi.GuildsRequests);
+
+        bot.Time.Now += TimeSpan.FromSeconds(59);
+        await OpenAsync(browser, "/dashboard");
+        Assert.Equal(before + 1, bot.UserApi.GuildsRequests);
+
+        bot.Time.Now += TimeSpan.FromSeconds(1);
+        await OpenAsync(browser, "/dashboard");
+        Assert.Equal(before + 2, bot.UserApi.GuildsRequests);
+    }
+
+    [Fact]
+    public async Task After_too_many_requests_the_old_list_is_shown_until_Discord_allows_the_next_one()
+    {
+        await using var bot = await TestBot.StartAsync(database);
+        await bot.JoinAsync();
+        bot.UserApi.Guilds = $"[{FakeDiscordUserApi.Guild(100, "Managed", GuildPermission.ManageGuild)}]";
+        using var browser = await bot.LogInAsync();
+        await OpenAsync(browser, "/dashboard");
+        var before = bot.UserApi.GuildsRequests;
+
+        bot.UserApi.GuildsStatus = HttpStatusCode.TooManyRequests;
+        bot.UserApi.RetryAfter = TimeSpan.FromSeconds(30);
+        bot.Time.Now += TimeSpan.FromSeconds(60);
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.Contains("href=\"/dashboard/100\"", (await OpenAsync(browser, "/dashboard")).Html);
+        }
+
+        Assert.Equal(before + 1, bot.UserApi.GuildsRequests);
+
+        bot.UserApi.GuildsStatus = HttpStatusCode.OK;
+        bot.Time.Now += TimeSpan.FromSeconds(29);
+        await OpenAsync(browser, "/dashboard");
+        Assert.Equal(before + 1, bot.UserApi.GuildsRequests);
+
+        bot.Time.Now += TimeSpan.FromSeconds(1);
+        await OpenAsync(browser, "/dashboard");
+        Assert.Equal(before + 2, bot.UserApi.GuildsRequests);
+
+        // A list that is too old is not shown anymore.
+        bot.UserApi.GuildsStatus = HttpStatusCode.TooManyRequests;
+        bot.Time.Now += TimeSpan.FromMinutes(10);
+        Assert.DoesNotContain("href=\"/dashboard/100\"", (await OpenAsync(browser, "/dashboard")).Html);
+    }
+
+    [Fact]
     public async Task Adding_the_bot_leads_through_Discord_and_checks_the_way_back()
     {
         await using var bot = await TestBot.StartAsync(database);
