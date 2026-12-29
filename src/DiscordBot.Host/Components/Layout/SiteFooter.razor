@@ -14,7 +14,7 @@
   }
   @if (!string.IsNullOrWhiteSpace(Options.Value.SourceCodeUrl))
   {
-    <a href="@Options.Value.SourceCodeUrl" rel="noopener">@Texts["SourceCode"]</a>
+    <a href="@Options.Value.SourceCodeUrl" target="_blank" rel="noopener noreferrer">@Texts["SourceCode"]</a>
   }
   <span>@Texts["Version", _version]</span>
 </footer>
