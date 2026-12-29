@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Module.Name" xml:space="preserve">
+    <value>Raffles</value>
+  </data>
+  <data name="Module.Description" xml:space="preserve">
+    <value>Members enter with a button, and the winners are drawn automatically.</value>
+  </data>
+  <data name="Activity.One" xml:space="preserve">
+    <value>1 running raffle</value>
+  </data>
+  <data name="Activity.Many" xml:space="preserve">
+    <value>{0} running raffles</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>New raffle</value>
+  </data>
+  <data name="Create.Submit" xml:space="preserve">
+    <value>Create and post</value>
+  </data>
+  <data name="Form.Title" xml:space="preserve">
+    <value>New raffle</value>
+  </data>
+  <data name="Form.Winners" xml:space="preserve">
+    <value>Number of winners (1 to {0})</value>
+  </data>
+  <data name="Form.End" xml:space="preserve">
+    <value>End ({0})</value>
+  </data>
+  <data name="Form.End.Example" xml:space="preserve">
+    <value>For example: 3d 12h or {0}</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Description.Help" xml:space="preserve">
+    <value>You can use the formatting of Discord, for example **bold**.</value>
+  </data>
+  <data name="Winners" xml:space="preserve">
+    <value>Number of winners</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image URL</value>
+  </data>
+  <data name="Image.Help" xml:space="preserve">
+    <value>Optional. Address of an image, starting with https://</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Preview.Empty" xml:space="preserve">
+    <value>Your raffle appears here as soon as you start writing.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Active.Empty" xml:space="preserve">
+    <value>There are no running raffles.</value>
+  </data>
+  <data name="Finished" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="Finished.Empty" xml:space="preserve">
+    <value>There are no finished raffles.</value>
+  </data>
+  <data name="Finished.Note" xml:space="preserve">
+    <value>Finished raffles are deleted after {0} days, including entries and winners. The messages in Discord stay.</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Entries.Count" xml:space="preserve">
+    <value>{0} entries</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status.Pending" xml:space="preserve">
+    <value>Being posted</value>
+  </data>
+  <data name="Status.Active" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Status.Drawn" xml:space="preserve">
+    <value>Not announced yet</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Status.Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Created.At" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="TimeZone" xml:space="preserve">
+    <value>Time zone: {0}</value>
+  </data>
+  <data name="End.Now" xml:space="preserve">
+    <value>Draw now</value>
+  </data>
+  <data name="End.Title" xml:space="preserve">
+    <value>Draw the winners now?</value>
+  </data>
+  <data name="End.Confirm" xml:space="preserve">
+    <value>The raffle ends immediately, and the winners are announced and notified in Discord.</value>
+  </data>
+  <data name="End.Yes" xml:space="preserve">
+    <value>Draw now</value>
+  </data>
+  <data name="Cancel.Raffle" xml:space="preserve">
+    <value>Cancel raffle</value>
+  </data>
+  <data name="Cancel.Title" xml:space="preserve">
+    <value>Cancel this raffle?</value>
+  </data>
+  <data name="Cancel.Confirm" xml:space="preserve">
+    <value>No winners are drawn. This cannot be undone.</value>
+  </data>
+  <data name="Cancel.Yes" xml:space="preserve">
+    <value>Cancel raffle</value>
+  </data>
+  <data name="Announce" xml:space="preserve">
+    <value>Announce winners now</value>
+  </data>
+  <data name="Announced" xml:space="preserve">
+    <value>The winners have been announced.</value>
+  </data>
+  <data name="NotAnnounced" xml:space="preserve">
+    <value>The winners could not be announced in Discord.</value>
+  </data>
+  <data name="NotAnnounced.Retry" xml:space="preserve">
+    <value>The winners could not be announced in Discord yet. The bot tries again every hour, for one day.</value>
+  </data>
+  <data name="Replaced" xml:space="preserve">
+    <value>(replaced)</value>
+  </data>
+  <data name="Reroll" xml:space="preserve">
+    <value>Draw someone else</value>
+  </data>
+  <data name="Reroll.Confirm" xml:space="preserve">
+    <value>Draw someone else instead of {0}? The new winner is announced and notified in Discord. This cannot be undone.</value>
+  </data>
+  <data name="Rerolled" xml:space="preserve">
+    <value>The new winner is **{0}**.</value>
+  </data>
+  <data name="Rerolled.Website" xml:space="preserve">
+    <value>Someone else has been drawn.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Your raffle has been posted in {0}: {1}</value>
+  </data>
+  <data name="Created.Website" xml:space="preserve">
+    <value>Your raffle has been posted.</value>
+  </data>
+  <data name="Ended" xml:space="preserve">
+    <value>The winners have been drawn and announced.</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>The raffle has been cancelled.</value>
+  </data>
+  <data name="List.Line" xml:space="preserve">
+    <value>{0}, {2} entries, ends {3}: {1}</value>
+  </data>
+  <data name="List.LineDrawn" xml:space="preserve">
+    <value>{0}, {2} entries, ended {3}, winners not announced yet: {1}</value>
+  </data>
+  <data name="List.More" xml:space="preserve">
+    <value>… and {0} more. The website shows all of them.</value>
+  </data>
+  <data name="Entered" xml:space="preserve">
+    <value>You have entered the raffle. Good luck! It ends {0}.</value>
+  </data>
+  <data name="Entered.Already" xml:space="preserve">
+    <value>You have already entered this raffle.</value>
+  </data>
+  <data name="Leave" xml:space="preserve">
+    <value>Leave the raffle</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>You have left the raffle.</value>
+  </data>
+  <data name="Participants" xml:space="preserve">
+    <value>Participants</value>
+  </data>
+  <data name="Participants.Empty" xml:space="preserve">
+    <value>Nobody has entered yet.</value>
+  </data>
+  <data name="UserId" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="Entered.At" xml:space="preserve">
+    <value>Entered</value>
+  </data>
+  <data name="Name.Unknown" xml:space="preserve">
+    <value>Name not saved</value>
+  </data>
+  <data name="Post.Winners" xml:space="preserve">
+    <value>Number of winners</value>
+  </data>
+  <data name="Post.Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Post.Ends" xml:space="preserve">
+    <value>Ends</value>
+  </data>
+  <data name="Post.Ended" xml:space="preserve">
+    <value>Ended</value>
+  </data>
+  <data name="Post.Enter" xml:space="preserve">
+    <value>Enter</value>
+  </data>
+  <data name="Post.Closed" xml:space="preserve">
+    <value>Raffle ended</value>
+  </data>
+  <data name="Post.Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Post.Cancelled.Text" xml:space="preserve">
+    <value>This raffle was cancelled. No winners were drawn.</value>
+  </data>
+  <data name="Post.Drawn" xml:space="preserve">
+    <value>Winners</value>
+  </data>
+  <data name="Post.NoWinners" xml:space="preserve">
+    <value>Nobody could be drawn.</value>
+  </data>
+  <data name="Result.One" xml:space="preserve">
+    <value>🎉 Congratulations {1}! You have won the raffle {0}.</value>
+  </data>
+  <data name="Result.Many" xml:space="preserve">
+    <value>🎉 Congratulations {1}! You have won the raffle {0}.</value>
+  </data>
+  <data name="Result.Reroll" xml:space="preserve">
+    <value>🎉 New draw in the raffle {0}: congratulations {1}, you have won!</value>
+  </data>
+  <data name="Result.NoWinners" xml:space="preserve">
+    <value>The raffle {0} has ended without a winner, because nobody took part.</value>
+  </data>
+  <data name="Audit.raffles.created" xml:space="preserve">
+    <value>Raffle created</value>
+  </data>
+  <data name="Audit.raffles.ended" xml:space="preserve">
+    <value>Raffle ended early</value>
+  </data>
+  <data name="Audit.raffles.cancelled" xml:space="preserve">
+    <value>Raffle cancelled</value>
+  </data>
+  <data name="Audit.raffles.rerolled" xml:space="preserve">
+    <value>Raffle winner replaced</value>
+  </data>
+  <data name="Error.raffles.name_missing" xml:space="preserve">
+    <value>Please enter a name.</value>
+  </data>
+  <data name="Error.raffles.name_too_long" xml:space="preserve">
+    <value>The name can have at most {0} characters.</value>
+  </data>
+  <data name="Error.raffles.description_missing" xml:space="preserve">
+    <value>Please enter a description.</value>
+  </data>
+  <data name="Error.raffles.description_too_long" xml:space="preserve">
+    <value>The description can have at most {0} characters.</value>
+  </data>
+  <data name="Error.raffles.invalid_winner_count" xml:space="preserve">
+    <value>The number of winners must be from 1 to {0}.</value>
+  </data>
+  <data name="Error.raffles.invalid_end" xml:space="preserve">
+    <value>The end must be a duration such as 3d 12h or a date such as 2027-01-31 20:00.</value>
+  </data>
+  <data name="Error.raffles.end_out_of_range" xml:space="preserve">
+    <value>The end must be at least one minute and at most one year in the future.</value>
+  </data>
+  <data name="Error.raffles.invalid_image" xml:space="preserve">
+    <value>The image URL must be a complete address starting with https://</value>
+  </data>
+  <data name="Error.raffles.too_many" xml:space="preserve">
+    <value>This server already has the maximum of {0} running raffles.</value>
+  </data>
+  <data name="Error.raffles.not_found" xml:space="preserve">
+    <value>This raffle does not exist. In Discord, please choose one of the suggestions.</value>
+  </data>
+  <data name="Error.raffles.gone" xml:space="preserve">
+    <value>This raffle no longer exists.</value>
+  </data>
+  <data name="Error.raffles.closed" xml:space="preserve">
+    <value>This raffle has already ended.</value>
+  </data>
+  <data name="Error.raffles.already_finished" xml:space="preserve">
+    <value>This raffle has already been drawn or cancelled.</value>
+  </data>
+  <data name="Error.raffles.not_completed" xml:space="preserve">
+    <value>This is only possible after the winners have been announced. Please try again in a moment.</value>
+  </data>
+  <data name="Error.raffles.no_winners" xml:space="preserve">
+    <value>This raffle has no winners.</value>
+  </data>
+  <data name="Error.raffles.choose_winner" xml:space="preserve">
+    <value>This raffle has several winners. Please choose with the parameter "user" who to replace.</value>
+  </data>
+  <data name="Error.raffles.not_a_winner" xml:space="preserve">
+    <value>This member is not a current winner of the raffle.</value>
+  </data>
+  <data name="Error.raffles.no_candidates" xml:space="preserve">
+    <value>There is nobody else who could be drawn.</value>
+  </data>
+  <data name="Error.raffles.draw_postponed" xml:space="preserve">
+    <value>The raffle is closed, but Discord is currently not reachable. The winners will be drawn automatically within a few minutes.</value>
+  </data>
+  <data name="Error.raffles.result_postponed" xml:space="preserve">
+    <value>The winners are drawn, but could not be announced in the channel yet. You can see them on the website.</value>
+  </data>
+  <data name="Statistics.Running" xml:space="preserve">
+    <value>Running raffles</value>
+  </data>
+  <data name="Statistics.Finished" xml:space="preserve">
+    <value>Finished raffles</value>
+  </data>
+  <data name="Statistics.Entries" xml:space="preserve">
+    <value>Stored entries</value>
+  </data>
+</root>

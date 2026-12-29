@@ -1,0 +1,91 @@
+@* Shows approximately what an embed will look like in Discord. *@
+@if (Mentions.Count > 0)
+{
+  <div class="embed-mentions">
+    @foreach (var mention in Mentions)
+    {
+      <span @key="mention">@mention</span>
+    }
+  </div>
+}
+<div class="embed" style="@(Color is { } color ? $"border-left-color:#{color:x6}" : null)">
+  <div class="embed-main">
+    @if (!string.IsNullOrEmpty(AuthorName))
+    {
+      <div class="embed-author">
+        @if (!string.IsNullOrEmpty(AuthorIconUrl))
+        {
+          <img src="@AuthorIconUrl" alt="" width="24" height="24" />
+        }
+        @AuthorName
+      </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Title))
+    {
+      <div class="embed-title">
+        @if (Url is null)
+        {
+          @Title
+        }
+        else
+        {
+          <a href="@Url" target="_blank" rel="noopener noreferrer nofollow">@Title</a>
+        }
+      </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+      <div class="embed-description">@DiscordMarkdown.Render(Description)</div>
+    }
+    @if (Fields.Count > 0)
+    {
+      <dl class="embed-fields">
+        @foreach (var field in Fields)
+        {
+          <div @key="field.Name" class="@(field.Inline ? null : "embed-field-wide")">
+            <dt>@field.Name</dt>
+            <dd>@field.Value</dd>
+          </div>
+        }
+      </dl>
+    }
+    @if (ImageUrl is not null)
+    {
+      <img class="embed-image" src="@ImageUrl" alt="" />
+    }
+    @if (Footer is not null)
+    {
+      <div class="embed-footer">@Footer</div>
+    }
+  </div>
+  @if (ThumbnailUrl is not null)
+  {
+    <img class="embed-thumbnail" src="@ThumbnailUrl" alt="" />
+  }
+</div>
+
+@code {
+  /// <summary>Roles that are notified in the text above the embed, for example "@Members".</summary>
+  [Parameter] public IReadOnlyList<string> Mentions { get; set; } = [];
+  [Parameter] public string? AuthorName { get; set; }
+  [Parameter] public string? AuthorIconUrl { get; set; }
+  [Parameter] public string? Title { get; set; }
+
+  /// <summary>Only pass checked web addresses.</summary>
+  [Parameter] public string? Url { get; set; }
+
+  /// <summary>Discord Markdown.</summary>
+  [Parameter] public string? Description { get; set; }
+
+  /// <summary>Only pass checked https addresses, with the timestamp that Discord receives too.</summary>
+  [Parameter] public string? ThumbnailUrl { get; set; }
+
+  /// <summary>Large image below the text, with the same rules as the thumbnail.</summary>
+  [Parameter] public string? ImageUrl { get; set; }
+
+  [Parameter] public IReadOnlyList<EmbedField> Fields { get; set; } = [];
+
+  /// <summary>RGB value.</summary>
+  [Parameter] public uint? Color { get; set; }
+  [Parameter] public string? Footer { get; set; }
+}

@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup>
+    <!-- User documentation, one Markdown file per language. Without WithCulture, "de" would be split off. -->
+    <EmbeddedResource Include="Docs/**/*.md" WithCulture="false">
+      <LogicalName>Docs/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename).md</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

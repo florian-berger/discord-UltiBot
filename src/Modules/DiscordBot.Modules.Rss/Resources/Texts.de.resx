@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Module.Name" xml:space="preserve">
+    <value>RSS-Reader</value>
+  </data>
+  <data name="Module.Description" xml:space="preserve">
+    <value>Veröffentlicht neue Einträge von RSS- und Atom-Feeds in deinen Kanälen.</value>
+  </data>
+  <data name="Activity.One" xml:space="preserve">
+    <value>1 Feed</value>
+  </data>
+  <data name="Activity.Many" xml:space="preserve">
+    <value>{0} Feeds</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Feeds werden etwa alle {0} Minuten geprüft. Wenn du einen Feed hinzufügst, erscheinen nur Einträge, die ab dann veröffentlicht werden.</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>{0} von {1} Feeds</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>Es gibt noch keine Feeds.</value>
+  </data>
+  <data name="Feed" xml:space="preserve">
+    <value>Feed</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Channel.Hidden" xml:space="preserve">
+    <value>Verborgener Kanal</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status.Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Status.Paused" xml:space="preserve">
+    <value>Pausiert</value>
+  </data>
+  <data name="Status.Error" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Url" xml:space="preserve">
+    <value>Adresse des Feeds</value>
+  </data>
+  <data name="Url.Help" xml:space="preserve">
+    <value>RSS oder Atom. Die Adresse des Feeds, nicht die der Website.</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Feed hinzufügen</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pausieren</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Feed bearbeiten</value>
+  </data>
+  <data name="Roles.Help" xml:space="preserve">
+    <value>Optional. Diese Rollen werden über jeden neuen Eintrag benachrichtigt.</value>
+  </data>
+  <data name="Roles.Lost" xml:space="preserve">
+    <value>Nach dem Speichern wird nicht mehr benachrichtigt: {0}. Du oder der Bot könnt diese Rollen in diesem Kanal nicht erwähnen.</value>
+  </data>
+  <data name="Notifies" xml:space="preserve">
+    <value>Benachrichtigt {0}</value>
+  </data>
+  <data name="Notifies.BotCannot" xml:space="preserve">
+    <value>Der Bot kann {0} zurzeit nicht benachrichtigen. Erlaube allen, die Rolle zu erwähnen, oder prüfe die Berechtigungen des Bots.</value>
+  </data>
+  <data name="Test" xml:space="preserve">
+    <value>Neuesten Eintrag als Test senden</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Feed entfernen</value>
+  </data>
+  <data name="Remove.Confirm" xml:space="preserve">
+    <value>„{0}“ entfernen? Neue Einträge werden dann nicht mehr veröffentlicht.</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>**{0}** wurde hinzugefügt. Neue Einträge erscheinen in {1}.</value>
+  </data>
+  <data name="Added.WithRoles" xml:space="preserve">
+    <value>**{0}** wurde hinzugefügt. Neue Einträge erscheinen in {1} und benachrichtigen {2}.</value>
+  </data>
+  <data name="Added.Website" xml:space="preserve">
+    <value>Der Feed wurde hinzugefügt.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>Der Feed wurde entfernt.</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>Der Feed ist pausiert.</value>
+  </data>
+  <data name="Resumed" xml:space="preserve">
+    <value>Der Feed läuft wieder.</value>
+  </data>
+  <data name="Tested" xml:space="preserve">
+    <value>Der neueste Eintrag wurde veröffentlicht. Tests benachrichtigen niemanden.</value>
+  </data>
+  <data name="List.More" xml:space="preserve">
+    <value>… und {0} weitere. Die Website zeigt alle.</value>
+  </data>
+  <data name="Audit.rss.feed.added" xml:space="preserve">
+    <value>Feed hinzugefügt</value>
+  </data>
+  <data name="Audit.rss.feed.removed" xml:space="preserve">
+    <value>Feed entfernt</value>
+  </data>
+  <data name="Audit.rss.feed.paused" xml:space="preserve">
+    <value>Feed pausiert</value>
+  </data>
+  <data name="Audit.rss.feed.resumed" xml:space="preserve">
+    <value>Feed fortgesetzt</value>
+  </data>
+  <data name="Audit.rss.feed.changed" xml:space="preserve">
+    <value>Feed geändert</value>
+  </data>
+  <data name="Audit.rss.feed.tested" xml:space="preserve">
+    <value>Feed getestet</value>
+  </data>
+  <data name="Error.rss.invalid_url" xml:space="preserve">
+    <value>Bitte gib eine vollständige Adresse ein, die mit http:// oder https:// beginnt und weder Benutzername noch Passwort enthält.</value>
+  </data>
+  <data name="Error.rss.address_not_allowed" xml:space="preserve">
+    <value>Diese Adresse ist nicht erlaubt, weil sie nicht zum öffentlichen Internet gehört.</value>
+  </data>
+  <data name="Error.rss.unreachable" xml:space="preserve">
+    <value>Der Server des Feeds ist nicht erreichbar. Bitte prüfe die Adresse.</value>
+  </data>
+  <data name="Error.rss.timed_out" xml:space="preserve">
+    <value>Der Server des Feeds braucht zu lange für eine Antwort.</value>
+  </data>
+  <data name="Error.rss.too_large" xml:space="preserve">
+    <value>Der Feed ist zu groß.</value>
+  </data>
+  <data name="Error.rss.http_status" xml:space="preserve">
+    <value>Der Server des Feeds hat mit dem Fehler {0} geantwortet.</value>
+  </data>
+  <data name="Error.rss.not_a_feed" xml:space="preserve">
+    <value>Unter dieser Adresse gibt es keinen RSS- oder Atom-Feed oder er ist beschädigt.</value>
+  </data>
+  <data name="Error.rss.feed_not_found" xml:space="preserve">
+    <value>Diesen Feed gibt es nicht. Bitte wähle einen der Vorschläge.</value>
+  </data>
+  <data name="Error.rss.already_added" xml:space="preserve">
+    <value>Dieser Feed erscheint bereits in diesem Kanal.</value>
+  </data>
+  <data name="Error.rss.too_many_feeds" xml:space="preserve">
+    <value>Dieser Server hat bereits die Höchstzahl von {0} Feeds.</value>
+  </data>
+  <data name="Error.rss.no_entries" xml:space="preserve">
+    <value>Der Feed hat noch keine Einträge.</value>
+  </data>
+  <data name="Statistics.Feeds" xml:space="preserve">
+    <value>Verschiedene Feeds</value>
+  </data>
+  <data name="Statistics.Subscriptions" xml:space="preserve">
+    <value>Auf Servern hinzugefügte Feeds</value>
+  </data>
+  <data name="Statistics.Paused" xml:space="preserve">
+    <value>Davon pausiert</value>
+  </data>
+  <data name="Statistics.Failing" xml:space="preserve">
+    <value>Feeds mit Fehlern</value>
+  </data>
+  <data name="Statistics.Items" xml:space="preserve">
+    <value>Gespeicherte Einträge</value>
+  </data>
+</root>

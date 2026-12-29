@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Channel.Required" xml:space="preserve">
+    <value>Bitte wähle einen Kanal aus.</value>
+  </data>
+  <data name="Channel.None" xml:space="preserve">
+    <value>Es gibt keinen Kanal, in dem du schreiben kannst.</value>
+  </data>
+  <data name="Channel.Hidden" xml:space="preserve">
+    <value>Verborgener Kanal</value>
+  </data>
+  <data name="Channel.BotCannotPost" xml:space="preserve">
+    <value>der Bot kann hier nicht schreiben</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Rollen</value>
+  </data>
+  <data name="Roles.None" xml:space="preserve">
+    <value>Auf diesem Server gibt es keine Rollen.</value>
+  </data>
+  <data name="Role.Deleted" xml:space="preserve">
+    <value>Gelöschte Rolle</value>
+  </data>
+  <data name="Mentions" xml:space="preserve">
+    <value>Rollen benachrichtigen</value>
+  </data>
+  <data name="Mentions.NoChannel" xml:space="preserve">
+    <value>Wähle zuerst einen Kanal aus.</value>
+  </data>
+  <data name="Mentions.None" xml:space="preserve">
+    <value>Du kannst in diesem Kanal keine Rollen erwähnen.</value>
+  </data>
+  <data name="Mentions.BotCannot" xml:space="preserve">
+    <value>der Bot kann diese Rolle nicht erwähnen</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Dokumentation</value>
+  </data>
+  <data name="Module.Disabled" xml:space="preserve">
+    <value>Dieses Modul ist auf diesem Server ausgeschaltet. Ein Administrator kann es in der Übersicht einschalten.</value>
+  </data>
+  <data name="Module.Unavailable" xml:space="preserve">
+    <value>Dieses Modul ist in dieser Installation nicht verfügbar.</value>
+  </data>
+</root>

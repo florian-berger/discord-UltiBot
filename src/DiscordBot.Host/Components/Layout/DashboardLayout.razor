@@ -1,0 +1,176 @@
+@inherits LayoutComponentBase
+@using DiscordBot.Core.Statistics
+@implements IDisposable
+@inject DashboardState State
+@inject GuildAccessService Access
+@inject IGatewayStatus Gateway
+@inject ModuleTexts ModuleTexts
+@inject NavigationManager Navigation
+@inject ServerListService Servers
+@inject SuperUsers SuperUsers
+@inject IStringLocalizer<WebTexts> Texts
+
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+  <MudAppBar Elevation="1">
+    @if (_access is not null)
+    {
+      <MudIconButton Class="d-md-none" Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit"
+                     OnClick="() => _drawerOpen = !_drawerOpen" aria-label="@Texts["Menu"]" />
+    }
+    <details class="menu server-menu">
+      <summary class="header-button">
+        <ServerIcon Name="@(_access?.Guild.Name ?? "")" Url="@_access?.Guild.IconUrl" Size="28" />
+        <span class="server-name">@(_access?.Guild.Name ?? Texts["Servers"])</span>
+        <MudIcon Icon="@Icons.Material.Filled.ArrowDropDown" />
+      </summary>
+      <div class="menu-content">
+        @foreach (var server in _servers)
+        {
+          <a href="@($"/dashboard/{server.Id}")" @key="server.Id">
+            <ServerIcon Name="@server.Name" Url="@server.IconUrl" Size="24" />@server.Name
+          </a>
+        }
+        <a href="/dashboard">@Texts["Servers.All"]</a>
+      </div>
+    </details>
+    @if (_isSuperUser)
+    {
+      <a class="header-button" href="/@AdminPath" title="@Texts["Admin"]" aria-label="@Texts["Admin"]">
+        <MudIcon Icon="@Icons.Material.Filled.QueryStats" />
+        <span class="wide-only">@Texts["Admin"]</span>
+      </a>
+    }
+    <MudSpacer />
+    <a class="header-button wide-only" href="/docs" target="_blank">@Texts["Documentation"]</a>
+    <HeaderTools />
+    <details class="menu">
+      <summary class="header-button" aria-label="@Texts["UserMenu"]">
+        <ServerIcon Name="@_userName" Url="@_userAvatar" Size="28" />
+      </summary>
+      <div class="menu-content">
+        <span class="menu-title">@_userName</span>
+        <hr />
+        <a href="/">@Texts["Home"]</a>
+        <hr />
+        <form method="post" action="/logout">
+          <AntiforgeryToken />
+          <button type="submit" class="logout">@Texts["Logout"]</button>
+        </form>
+      </div>
+    </details>
+  </MudAppBar>
+
+  @if (_access is { } access)
+  {
+    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Breakpoint="Breakpoint.Md" Elevation="1">
+      <MudNavMenu Class="pt-2">
+        <MudNavLink Href="@Link("")" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">
+          @Texts["Overview"]
+        </MudNavLink>
+        <MudDivider Class="my-2" />
+        @foreach (var module in access.Modules.Where(module => access.EnabledModuleIds.Contains(module.Id)))
+        {
+          <MudNavLink @key="module.Id" Href="@Link($"/{module.Id}")" Icon="@module.Module.Descriptor.Icon">
+            @ModuleTexts.Name(module)
+          </MudNavLink>
+        }
+        @if (access.IsAdmin)
+        {
+          <MudDivider Class="my-2" />
+          <MudNavLink Href="@Link("/permissions")" Icon="@Icons.Material.Filled.Key">@Texts["Permissions"]</MudNavLink>
+          <MudNavLink Href="@Link("/settings")" Icon="@Icons.Material.Filled.Settings">@Texts["Settings"]</MudNavLink>
+          <MudNavLink Href="@Link("/audit")" Icon="@Icons.Material.Filled.History">@Texts["AuditLog"]</MudNavLink>
+        }
+      </MudNavMenu>
+    </MudDrawer>
+  }
+
+  <MudMainContent>
+    <MudContainer MaxWidth="MaxWidth.Large" Class="dashboard-content">
+      @if (!Gateway.IsConnected)
+      {
+        <MudAlert Severity="Severity.Warning" Class="mb-4">@Texts["NotConnected"]</MudAlert>
+      }
+      @if (_access?.IsAdmin == true)
+      {
+        <LegalTextsNotice />
+      }
+      @Body
+    </MudContainer>
+    <SiteFooter />
+  </MudMainContent>
+</MudLayout>
+
+@code {
+  private const string AdminPath = "dashboard/admin";
+
+  private GuildAccess? _access;
+  private IReadOnlyList<GuildInfo> _servers = [];
+  private string _userName = "";
+  private string? _userAvatar;
+  private bool _drawerOpen = true;
+  private bool _isSuperUser;
+
+  [CascadingParameter] private Task<AuthenticationState> Authentication { get; set; } = null!;
+
+  protected override void OnInitialized()
+  {
+    Navigation.LocationChanged += OnLocationChanged;
+    State.Changed += OnStateChanged;
+  }
+
+  protected override async Task OnParametersSetAsync()
+  {
+    var user = (await Authentication).User;
+    if (user.Identity?.IsAuthenticated != true)
+    {
+      // The session has ended while the page was open.
+      GoToLogin();
+      return;
+    }
+
+    _userName = user.Identity.Name ?? "";
+    _isSuperUser = SuperUsers.Contains(user.GetUserId());
+    _userAvatar = user.FindFirst(UserClaims.AvatarUrl)?.Value;
+    await LoadAsync();
+  }
+
+  public void Dispose()
+  {
+    Navigation.LocationChanged -= OnLocationChanged;
+    State.Changed -= OnStateChanged;
+  }
+
+  private async Task LoadAsync()
+  {
+    var user = (await Authentication).User;
+    _access = user.GetUserId() is { } userId && FindGuildId() is { } guildId
+      ? await Access.FindAsync(guildId, userId)
+      : null;
+    // The admin dashboard shows no names of servers, not even in the menu.
+    _servers = IsAdminDashboard() ? [] : (await Servers.GetAsync(user)).Value?.Manage ?? [];
+  }
+
+  private ulong? FindGuildId() => DashboardAddress.FindGuildId(Navigation.ToBaseRelativePath(Navigation.Uri));
+
+  private bool IsAdminDashboard() =>
+    new Uri(Navigation.Uri).AbsolutePath.Trim('/').Equals(AdminPath, StringComparison.OrdinalIgnoreCase);
+
+  private string Link(string page) => $"/dashboard/{_access!.Guild.Id}{page}";
+
+  private void GoToLogin() => Navigation.NavigateTo(
+    $"{AuthenticationSetup.LoginPath}?returnUrl={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}",
+    forceLoad: true);
+
+  private void OnLocationChanged(object? sender, LocationChangedEventArgs args) => OnStateChanged();
+
+  private void OnStateChanged() => InvokeAsync(async () =>
+  {
+    await LoadAsync();
+    StateHasChanged();
+  });
+}

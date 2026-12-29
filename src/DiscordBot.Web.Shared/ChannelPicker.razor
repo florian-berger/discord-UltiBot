@@ -1,0 +1,45 @@
+@* Only offers channels the user can see and write in. Hidden channels are never sent to the browser. *@
+@inject IGuildDirectory Guilds
+@inject CurrentActor CurrentActor
+@inject IStringLocalizer<SharedTexts> Texts
+
+<MudSelect T="ulong?" Value="Value" ValueChanged="ValueChanged" Label="@(Label ?? Texts["Channel"])" Required="Required"
+           RequiredError="@Texts["Channel.Required"]" ToStringFunc="GetText" Variant="Variant.Outlined"
+           HelperText="@(_channels is { Count: 0 } ? Texts["Channel.None"] : HelperText)" Disabled="_channels is null">
+  @foreach (var group in (_channels ?? []).GroupBy(channel => channel.CategoryName))
+  {
+    @if (group.Key is not null)
+    {
+      <MudListSubheader Class="select-group">@group.Key</MudListSubheader>
+    }
+    @foreach (var channel in group)
+    {
+      <MudSelectItem T="ulong?" @key="channel.Id" Value="channel.Id" Disabled="!channel.BotCanPost">
+        #@channel.Name
+        @if (!channel.BotCanPost)
+        {
+          <MudText Typo="Typo.caption" Inline="true">(@Texts["Channel.BotCannotPost"])</MudText>
+        }
+      </MudSelectItem>
+    }
+  }
+</MudSelect>
+
+@code {
+  private IReadOnlyList<ChannelInfo>? _channels;
+
+  [Parameter, EditorRequired] public ulong GuildId { get; set; }
+  [Parameter] public ulong? Value { get; set; }
+  [Parameter] public EventCallback<ulong?> ValueChanged { get; set; }
+  [Parameter] public string? Label { get; set; }
+  [Parameter] public string? HelperText { get; set; }
+  [Parameter] public bool Required { get; set; }
+
+  protected override async Task OnParametersSetAsync() =>
+    _channels = await CurrentActor.GetAsync(GuildId) is { } actor ? Guilds.GetPostableChannels(actor) : [];
+
+  private string GetText(ulong? id) =>
+    id is null ? ""
+    : _channels?.FirstOrDefault(channel => channel.Id == id) is { } channel ? $"#{channel.Name}"
+    : Texts["Channel.Hidden"];
+}

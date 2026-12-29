@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+@inject IBotIdentity Bot
+@inject IStringLocalizer<WebTexts> Texts
+
+<header class="site-header">
+  <a class="brand" href="/">
+    @if (Bot.AvatarUrl is { } avatar)
+    {
+      <img src="@avatar" alt="" width="32" height="32" />
+    }
+    @(Bot.Name ?? "Discord Bot")
+  </a>
+  <nav>
+    <a href="/docs">@Texts["Documentation"]</a>
+  </nav>
+  <div class="header-tools">
+    <HeaderTools />
+    <a class="button" href="/dashboard">
+      <AuthorizeView>
+        <Authorized>@Texts["Dashboard"]</Authorized>
+        <NotAuthorized>@Texts["Login"]</NotAuthorized>
+      </AuthorizeView>
+    </a>
+  </div>
+</header>
+<main class="site-main">@Body</main>
+<SiteFooter />

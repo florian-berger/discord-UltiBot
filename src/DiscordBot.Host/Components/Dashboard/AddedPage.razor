@@ -1,0 +1,65 @@
+@page "/dashboard/added/{GuildId:long}"
+@implements IDisposable
+@inject IGuildDirectory Guilds
+@inject NavigationManager Navigation
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Texts["Added.Title"]</PageTitle>
+<MudText Typo="Typo.h4" HtmlTag="h1" GutterBottom="true">@Texts["Added.Title"]</MudText>
+@if (_timedOut)
+{
+  <MudAlert Severity="Severity.Warning" Class="mb-4">@Texts["Added.TimedOut"]</MudAlert>
+  <MudButton Href="/dashboard" Variant="Variant.Filled" Color="Color.Primary">@Texts["Servers.All"]</MudButton>
+}
+else
+{
+  <MudText Class="mb-4">@Texts["Added.Waiting"]</MudText>
+  <MudProgressLinear Indeterminate="true" />
+}
+
+@code {
+  private static readonly TimeSpan _maximumWait = TimeSpan.FromSeconds(30);
+
+  private readonly CancellationTokenSource _closed = new();
+  private bool _timedOut;
+
+  [Parameter] public long GuildId { get; set; }
+
+  protected override async Task OnAfterRenderAsync(bool firstRender)
+  {
+    if (!firstRender)
+    {
+      return;
+    }
+
+    try
+    {
+      // Only Discord's event proves that the bot was added, not the address of this page.
+      using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+      var checks = 0;
+      while (Guilds.FindGuild((ulong)GuildId) is null)
+      {
+        if (++checks > _maximumWait.TotalSeconds)
+        {
+          _timedOut = true;
+          StateHasChanged();
+          return;
+        }
+
+        await timer.WaitForNextTickAsync(_closed.Token);
+      }
+
+      Navigation.NavigateTo($"/dashboard/{GuildId}", replace: true);
+    }
+    catch (OperationCanceledException)
+    {
+      // The page was closed.
+    }
+  }
+
+  public void Dispose()
+  {
+    _closed.Cancel();
+    _closed.Dispose();
+  }
+}

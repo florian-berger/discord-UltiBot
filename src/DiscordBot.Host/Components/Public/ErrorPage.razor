@@ -1,0 +1,18 @@
+@page "/error/{Code:int}"
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Texts[$"Error.{_kind}.Title"]</PageTitle>
+
+<section class="hero">
+  <h1>@Texts[$"Error.{_kind}.Title"]</h1>
+  <p>@Texts[$"Error.{_kind}.Text"]</p>
+  <a class="button" href="/">@Texts["Home"]</a>
+</section>
+
+@code {
+  private int _kind;
+
+  [Parameter] public int Code { get; set; }
+
+  protected override void OnParametersSet() => _kind = Code is 403 or 404 ? Code : 500;
+}

@@ -1,0 +1,34 @@
+@inject LegalTexts Legal
+@inject IStringLocalizer<WebTexts> Texts
+
+@if (_missing.Count > 0)
+{
+  <MudAlert Severity="Severity.Warning" Class="mb-4">@Texts["LegalTexts.Missing", string.Join(", ", _missing)]</MudAlert>
+}
+@if (_unfinished.Count > 0)
+{
+  <MudAlert Severity="Severity.Warning" Class="mb-4">@Texts["LegalTexts.Unfinished", string.Join(", ", _unfinished)]</MudAlert>
+}
+
+@code {
+  private static readonly (string Document, string TitleKey)[] _documents =
+    [(LegalTexts.LegalNotice, "LegalNotice"), (LegalTexts.Privacy, "Privacy")];
+
+  private List<string> _missing = [];
+  private List<string> _unfinished = [];
+
+  protected override async Task OnInitializedAsync()
+  {
+    foreach (var (document, titleKey) in _documents)
+    {
+      if (!Legal.Exists(document))
+      {
+        _missing.Add(Texts[titleKey]);
+      }
+      else if (await Legal.IsUnfinishedAsync(document))
+      {
+        _unfinished.Add(Texts[titleKey]);
+      }
+    }
+  }
+}

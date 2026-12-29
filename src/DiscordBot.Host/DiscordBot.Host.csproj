@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <UserSecretsId>discord-bot-host</UserSecretsId>
+    <!-- Blazor's script. Without this, it is missing when packages are restored before the pages exist, as in the Dockerfile. -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <ProjectReference Include="../DiscordBot.Core/DiscordBot.Core.csproj" />
+    <ProjectReference Include="../DiscordBot.Gateway/DiscordBot.Gateway.csproj" />
+    <ProjectReference Include="../DiscordBot.Web.Shared/DiscordBot.Web.Shared.csproj" />
+    <ProjectReference Include="../Modules/DiscordBot.Modules.Announcements/DiscordBot.Modules.Announcements.csproj" />
+    <ProjectReference Include="../Modules/DiscordBot.Modules.Rss/DiscordBot.Modules.Rss.csproj" />
+    <ProjectReference Include="../Modules/DiscordBot.Modules.Raffles/DiscordBot.Modules.Raffles.csproj" />
+    <ProjectReference Include="../Modules/DiscordBot.Modules.Twitch/DiscordBot.Modules.Twitch.csproj" />
+  </ItemGroup>
+</Project>

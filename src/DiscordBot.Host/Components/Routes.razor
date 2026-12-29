@@ -1,0 +1,14 @@
+@inject ModuleRegistry Registry
+
+<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="WebsiteSetup.GetPageAssemblies(Registry)"
+        NotFoundPage="NotFoundPage">
+  <Found Context="routeData">
+    <RouteView RouteData="routeData" DefaultLayout="typeof(DashboardLayout)" />
+    <FocusOnNavigate RouteData="routeData" Selector="h1" />
+  </Found>
+</Router>
+
+@code {
+  // Until the page is interactive, the server answers with status 404 and its error page instead.
+  private Type? NotFoundPage => RendererInfo.IsInteractive ? typeof(Dashboard.NotFoundPage) : null;
+}

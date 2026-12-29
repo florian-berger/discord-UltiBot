@@ -1,0 +1,167 @@
+@page "/dashboard/{GuildId:long}/twitch"
+@inject DashboardActions Actions
+@inject IDialogService Dialogs
+@inject IErrorLocalizer Errors
+@inject IOptions<TwitchOptions> Options
+@inject IStringLocalizer<Texts> Texts
+@inject TwitchService Streamers
+@inject TwitchStatus Status
+
+<GuildModulePage GuildId="(ulong)GuildId" ModuleId="@TwitchModule.Id" Title="@Texts["Module.Name"]" Load="LoadAsync">
+  <MudText Typo="Typo.body2" Class="mb-4">@Texts["Intro"]</MudText>
+  @if (Status.LastError is not null)
+  {
+    <MudAlert Severity="Severity.Warning" Class="mb-4">@Errors.Localize(Status.LastError)</MudAlert>
+  }
+  <div class="list-header">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
+               Disabled="@(_streamers.Count >= Options.Value.MaxStreamersPerGuild)" OnClick="() => OpenDialogAsync(null)">
+      @Texts["Add"]
+    </MudButton>
+    <MudText Typo="Typo.body2">@Texts["Count", _streamers.Count, Options.Value.MaxStreamersPerGuild]</MudText>
+  </div>
+  @if (_streamers.Count == 0)
+  {
+    <MudAlert Severity="Severity.Info">@Texts["Empty"]</MudAlert>
+  }
+  else
+  {
+    <MudSimpleTable Hover="true" Class="stacked-table">
+      <thead>
+        <tr>
+          <th>@Texts["Streamer"]</th>
+          <th>@Texts["Channel"]</th>
+          <th>@Texts["Status"]</th>
+          <th><span class="visually-hidden">@Texts["Actions"]</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var streamer in _streamers)
+        {
+          var hidden = streamer.ChannelId is null;
+          <tr @key="streamer.Id">
+            <td class="feed-name">
+              <MudLink Href="@StreamerName.GetUrl(streamer.Login)" Target="_blank" rel="noopener noreferrer">
+                @streamer.Name
+              </MudLink>
+              @if (streamer.IsLive)
+              {
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Color="Color.Error">@Texts["Status.Live"]</MudChip>
+              }
+              @if (streamer.Message is not null)
+              {
+                <MudText Typo="Typo.caption" HtmlTag="div">@streamer.Message</MudText>
+              }
+            </td>
+            <td>
+              @(hidden ? Texts["Channel.Hidden"] : $"#{streamer.ChannelName}")
+              @if (streamer.Roles.Count > 0)
+              {
+                <MudText Typo="Typo.caption" HtmlTag="div">@Texts["Notifies", GetNames(streamer.Roles)]</MudText>
+              }
+              @if (!hidden && streamer.Roles.Where(role => !role.BotCanMention).ToList() is { Count: > 0 } silent)
+              {
+                <MudText Typo="Typo.caption" HtmlTag="div" Color="Color.Warning">
+                  @Texts["Notifies.BotCannot", GetNames(silent)]
+                </MudText>
+              }
+            </td>
+            <td>
+              <MudChip T="string" Size="Size.Small" Variant="Variant.Text"
+                       Color="@(streamer.Paused ? Color.Default : streamer.Error is null ? Color.Success : Color.Warning)">
+                @Texts[streamer.Paused ? "Status.Paused" : streamer.Error is null ? "Status.Active" : "Status.Error"]
+              </MudChip>
+              @if (streamer.Error is not null)
+              {
+                <MudText Typo="Typo.caption" HtmlTag="div">@Errors.Localize(streamer.Error)</MudText>
+              }
+            </td>
+            <td class="row-actions">
+              @if (streamer.Paused)
+              {
+                @ActionButton(Icons.Material.Filled.PlayArrow, "Resume", hidden,
+                  () => RunAsync(actor => Streamers.ResumeAsync(actor, streamer.Id), "Resumed"))
+              }
+              else
+              {
+                @ActionButton(Icons.Material.Filled.Pause, "Pause", false,
+                  () => RunAsync(actor => Streamers.PauseAsync(actor, streamer.Id), "Paused"))
+              }
+              @ActionButton(Icons.Material.Filled.Edit, "Edit", false, () => OpenDialogAsync(streamer))
+              @ActionButton(Icons.Material.Filled.Send, "Test", hidden,
+                () => RunAsync(actor => Streamers.SendTestAsync(actor, streamer.Id), "Tested"))
+              @ActionButton(Icons.Material.Filled.Delete, "Remove", false, () => RemoveAsync(streamer))
+            </td>
+          </tr>
+        }
+      </tbody>
+    </MudSimpleTable>
+  }
+</GuildModulePage>
+
+@code {
+  private IReadOnlyList<SubscriptionInfo> _streamers = [];
+  private bool _running;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private RenderFragment ActionButton(string icon, string text, bool disabled, Func<Task> action) =>
+    @<MudTooltip Text="@Texts[text]">
+      <MudIconButton Icon="@icon" Size="Size.Small" aria-label="@Texts[text]" Disabled="@(disabled || _running)"
+                     OnClick="action" />
+    </MudTooltip>;
+
+  private static string GetNames(IEnumerable<MentionableRole> roles) =>
+    string.Join(", ", roles.Select(role => role.DisplayName));
+
+  private async Task LoadAsync(Actor actor) => _streamers = (await Streamers.GetAllAsync(actor)).Value ?? [];
+
+  private Task ReloadAsync() => Actions.RunAsync((ulong)GuildId, async actor =>
+  {
+    var found = await Streamers.GetAllAsync(actor);
+    _streamers = found.Value ?? _streamers;
+    return found.Succeeded ? Result.Success : found.Error;
+  });
+
+  private async Task RunAsync(Func<Actor, Task<Result>> action, string success)
+  {
+    if (_running)
+    {
+      return;
+    }
+
+    _running = true;
+    if (await Actions.RunAsync((ulong)GuildId, action, Texts[success]))
+    {
+      await ReloadAsync();
+    }
+
+    _running = false;
+  }
+
+  private async Task RemoveAsync(SubscriptionInfo streamer)
+  {
+    if (await Dialogs.ShowMessageBoxAsync(
+          Texts["Remove"], Texts["Remove.Confirm", streamer.Name], Texts["Remove"], cancelText: Texts["Cancel"]) == true)
+    {
+      await RunAsync(actor => Streamers.RemoveAsync(actor, streamer.Id), "Removed");
+    }
+  }
+
+  private async Task OpenDialogAsync(SubscriptionInfo? streamer)
+  {
+    var dialog = await Dialogs.ShowAsync<StreamerDialog>(
+      Texts[streamer is null ? "Add" : "Edit"],
+      new DialogParameters<StreamerDialog> { { dialog => dialog.GuildId, (ulong)GuildId }, { dialog => dialog.Existing, streamer } },
+      new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true });
+    if (await dialog.Result is { Canceled: false } result)
+    {
+      if (result.Data is true)
+      {
+        await Dialogs.ShowMessageBoxAsync(Texts["Added.IsLive.Title"], Texts["Added.IsLive"], Texts["Ok"]);
+      }
+
+      await ReloadAsync();
+    }
+  }
+}

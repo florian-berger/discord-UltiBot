@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="twitch.description" xml:space="preserve">
+    <value>Twitch notifications of this server</value>
+  </data>
+  <data name="twitch.add.description" xml:space="preserve">
+    <value>Posts a notification when a streamer goes live</value>
+  </data>
+  <data name="twitch.add.streamer.description" xml:space="preserve">
+    <value>Name or address of the Twitch channel</value>
+  </data>
+  <data name="twitch.add.channel.description" xml:space="preserve">
+    <value>Where to post notifications, otherwise in the current channel</value>
+  </data>
+  <data name="twitch.add.roles.description" xml:space="preserve">
+    <value>Roles to notify, for example: @Members @Events</value>
+  </data>
+  <data name="twitch.add.message.description" xml:space="preserve">
+    <value>Your own text instead of the standard one</value>
+  </data>
+  <data name="twitch.list.description" xml:space="preserve">
+    <value>Shows the streamers of this server</value>
+  </data>
+  <data name="twitch.remove.description" xml:space="preserve">
+    <value>Stops notifications about a streamer</value>
+  </data>
+  <data name="twitch.remove.streamer.description" xml:space="preserve">
+    <value>Choose one of the suggested streamers</value>
+  </data>
+</root>

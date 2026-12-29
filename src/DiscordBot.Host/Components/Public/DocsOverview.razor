@@ -1,0 +1,24 @@
+@page "/docs"
+@inject ModuleRegistry Registry
+@inject ModuleTexts ModuleTexts
+@inject IStringLocalizer<WebTexts> Texts
+
+<DocsFrame Title="@Texts["Documentation"]">
+  <p>@Texts["Docs.Intro"]</p>
+  <div class="cards">
+    @foreach (var topic in Documentation.Topics)
+    {
+      <a class="card" href="@($"/docs/{topic}")">
+        <h3>@Texts[$"Docs.{topic}"]</h3>
+        <p>@Texts[$"Docs.{topic}.Description"]</p>
+      </a>
+    }
+    @foreach (var module in Registry.All.Where(module => module.Availability.IsAvailable))
+    {
+      <a class="card" href="@($"/docs/modules/{module.Id}")">
+        <h3>@ModuleTexts.Name(module)</h3>
+        <p>@ModuleTexts.Description(module)</p>
+      </a>
+    }
+  </div>
+</DocsFrame>

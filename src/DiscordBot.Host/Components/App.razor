@@ -1,0 +1,60 @@
+@inject IStringLocalizer<WebTexts> Texts
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="@Theme">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="/" />
+  @if (IsDashboard)
+  {
+    <meta name="robots" content="noindex" />
+  }
+  <link rel="icon" type="image/svg+xml" href="@Assets["favicon.svg"]" />
+  <link rel="stylesheet" href="@Assets["_content/MudBlazor/MudBlazor.min.css"]" />
+  <link rel="stylesheet" href="@Assets["site.css"]" />
+  <ThemeStyles IsDark="false" Media="all" />
+  <ThemeStyles IsDark="true" Media="@DarkMedia" />
+  <script src="@Assets["site.js"]" defer></script>
+  <HeadOutlet @rendermode="Mode" />
+</head>
+<body data-dashboard="@(IsDashboard ? "true" : null)">
+  <Routes @rendermode="Mode" />
+  @if (IsDashboard)
+  {
+    @* Blazor shows and hides this by setting CSS classes. *@
+    <div id="components-reconnect-modal">
+      <div class="reconnect-box">
+        <p class="reconnect-trying">@Texts["Reconnect.Trying"]</p>
+        <p class="reconnect-failed">@Texts["Reconnect.Failed"]</p>
+        <button type="button" class="reconnect-failed" data-reload>@Texts["Reconnect.Reload"]</button>
+      </div>
+    </div>
+    <div id="blazor-error-ui">
+      @Texts["Error.500.Text"] <button type="button" data-reload>@Texts["Reconnect.Reload"]</button>
+    </div>
+    <script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+  }
+</body>
+</html>
+
+@code {
+  /// <summary>Set by site.js when the user selects a color mode. It does not exist in automatic mode.</summary>
+  private const string ThemeCookie = "theme";
+
+  [CascadingParameter] private HttpContext HttpContext { get; set; } = null!;
+
+  // Public pages are plain HTML. They neither load Blazor's script nor open a connection.
+  private bool IsDashboard => HttpContext.AcceptsInteractiveRouting();
+
+  private IComponentRenderMode? Mode => IsDashboard ? InteractiveServer : null;
+
+  private string Theme => HttpContext.Request.Cookies[ThemeCookie] is ("dark" or "light") and var theme ? theme : "auto";
+
+  private string DarkMedia => Theme switch
+  {
+    "dark" => "all",
+    "light" => "not all",
+    _ => "(prefers-color-scheme: dark)",
+  };
+}

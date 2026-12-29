@@ -1,0 +1,212 @@
+@page "/dashboard/{GuildId:long}/announcements"
+@inject DashboardActions Actions
+@inject IDialogService Dialogs
+@inject IErrorLocalizer Errors
+@inject IGatewayStatus Gateway
+@inject IGuildDirectory Guilds
+@inject IGuildSettings Settings
+@inject IOptions<AnnouncementsOptions> Options
+@inject AnnouncementService Announcements
+@inject IStringLocalizer<Texts> Texts
+@inject TimeProvider Time
+
+<GuildModulePage GuildId="(ulong)GuildId" ModuleId="@AnnouncementsModule.Id" Title="@Texts["Module.Name"]" Load="LoadAsync">
+  <div class="with-preview mb-8">
+    <MudPaper Class="pa-4 fields">
+      <ChannelPicker GuildId="(ulong)GuildId" @bind-Value="_channelId" />
+      <MentionRolePicker GuildId="(ulong)GuildId" ChannelId="_channelId" @bind-Value="_roleIds"
+                         HelperText="@Texts["Roles.Help"]" Disabled="_sending" />
+      <MudTextField @bind-Value="_title" Label="@Texts["Title"]" Variant="Variant.Outlined" Immediate="true"
+                    DebounceInterval="200" Counter="AnnouncementInput.MaxTitleLength"
+                    MaxLength="AnnouncementInput.MaxTitleLength" Disabled="_sending" />
+      <MudTextField @bind-Value="_description" Label="@Texts["Description"]" Variant="Variant.Outlined" Lines="8"
+                    Immediate="true" DebounceInterval="200" Counter="AnnouncementInput.MaxDescriptionLength"
+                    MaxLength="AnnouncementInput.MaxDescriptionLength" HelperText="@Texts["Description.Help"]"
+                    Disabled="_sending" />
+      <MudTextField @bind-Value="_link" Label="@Texts["Link"]" Variant="Variant.Outlined" Placeholder="https://"
+                    MaxLength="AnnouncementInput.MaxLinkLength" HelperText="@Texts["Link.Help"]" Disabled="_sending"
+                    Error="@HasError(AnnouncementErrors.InvalidLink)"
+                    ErrorText="@Errors.Localize(new Error(AnnouncementErrors.InvalidLink))" />
+      <MudTextField @bind-Value="_thumbnail" Label="@Texts["Thumbnail"]" Variant="Variant.Outlined"
+                    Placeholder="https://" MaxLength="ImageUrls.MaxLength" HelperText="@Texts["Thumbnail.Help"]"
+                    Disabled="_sending" Error="@HasError(AnnouncementErrors.InvalidThumbnail)"
+                    ErrorText="@Errors.Localize(new Error(AnnouncementErrors.InvalidThumbnail))" />
+      <MudColorPicker @bind-Value="_color" Label="@Texts["Color"]" Variant="Variant.Outlined" ShowAlpha="false"
+                      Clearable="true" HelperText="@Texts["Color.Help"]" Disabled="_sending" />
+      <div>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Send"
+                   Disabled="@(!CanSend)" OnClick="SendAsync">
+          @Texts["Send"]
+        </MudButton>
+      </div>
+    </MudPaper>
+    <section class="preview" aria-label="@Texts["Preview"]">
+      <MudText Typo="Typo.subtitle2" Class="mb-2">@Texts["Preview"]</MudText>
+      @if (string.IsNullOrWhiteSpace(_title) && string.IsNullOrWhiteSpace(_description))
+      {
+        <MudText Typo="Typo.body2">@Texts["Preview.Empty"]</MudText>
+      }
+      else
+      {
+        <EmbedPreview AuthorName="@context.DisplayName" AuthorIconUrl="@context.AvatarUrl" Title="@_title"
+                      Description="@_description" Url="@PreviewLink" ThumbnailUrl="@PreviewThumbnail"
+                      Color="GetRgb()" Footer="@Format(Time.GetUtcNow())"
+                      Mentions="GetRoleNames(context)" />
+      }
+    </section>
+  </div>
+
+  <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-1">@Texts["History"]</MudText>
+  <MudText Typo="Typo.body2" Class="mb-4">@Texts["History.Note", Options.Value.RetentionDays]</MudText>
+  @if (_history.Entries.Count == 0)
+  {
+    <MudAlert Severity="Severity.Info">@Texts["History.Empty"]</MudAlert>
+  }
+  else
+  {
+    <MudSimpleTable Hover="true" Class="mb-4">
+      <thead>
+        <tr>
+          <th>@Texts["History.Time"]</th>
+          <th>@Texts["Title"]</th>
+          <th>@Texts["History.Channel"]</th>
+          <th>@Texts["History.Author"]</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var entry in _history.Entries)
+        {
+          <tr @key="entry.Id">
+            <td>@Format(entry.SentAt)</td>
+            <td><MudLink Href="@entry.Url" Target="_blank" rel="noopener">@entry.Title</MudLink></td>
+            <td>#@entry.ChannelName</td>
+            <td>@entry.AuthorName</td>
+          </tr>
+        }
+      </tbody>
+    </MudSimpleTable>
+    @if (_history.PageCount > 1)
+    {
+      <MudPagination Count="_history.PageCount" Selected="_page" SelectedChanged="GoToAsync" />
+    }
+  }
+  <MudText Typo="Typo.caption">@Texts["History.TimeZone", _timeZone.Id]</MudText>
+</GuildModulePage>
+
+@code {
+  private AnnouncementHistory _history = new([], 0);
+  private TimeZoneInfo _timeZone = TimeZoneInfo.Utc;
+  private int _page = 1;
+  private ulong? _channelId;
+  private IReadOnlyCollection<ulong> _roleIds = [];
+  private string? _title;
+  private string? _description;
+  private string? _link;
+  private string? _thumbnail;
+  private MudColor? _color;
+  private DateTimeOffset _openedAt;
+  private bool _sending;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private bool CanSend => !_sending && Gateway.IsConnected && _channelId is not null
+    && !string.IsNullOrWhiteSpace(_title) && !string.IsNullOrWhiteSpace(_description)
+    && !HasError(AnnouncementErrors.InvalidLink) && !HasError(AnnouncementErrors.InvalidThumbnail);
+
+  private string? PreviewLink =>
+    string.IsNullOrWhiteSpace(_link) || HasError(AnnouncementErrors.InvalidLink) ? null : _link.Trim();
+
+  // With a timestamp as in Discord, but always the same one, so that typing does not load the image again.
+  private string? PreviewThumbnail =>
+    string.IsNullOrWhiteSpace(_thumbnail) || HasError(AnnouncementErrors.InvalidThumbnail)
+      ? null
+      : ImageUrls.WithTimestamp(_thumbnail.Trim(), _openedAt);
+
+  private async Task LoadAsync(Actor actor)
+  {
+    _openedAt = Time.GetUtcNow();
+    _timeZone = (await Settings.GetAsync(actor.GuildId)).TimeZone;
+    _history = (await Announcements.GetHistoryAsync(actor, _page)).Value ?? _history;
+  }
+
+  private bool HasError(string code) => code switch
+  {
+    AnnouncementErrors.InvalidLink => !string.IsNullOrWhiteSpace(_link) && !AnnouncementInput.IsValidLink(_link.Trim()),
+    AnnouncementErrors.InvalidThumbnail => !string.IsNullOrWhiteSpace(_thumbnail) && !ImageUrls.IsValid(_thumbnail.Trim()),
+    _ => false,
+  };
+
+  private async Task SendAsync()
+  {
+    if (!CanSend || _channelId is not { } channelId)
+    {
+      return;
+    }
+
+    // Locked before the first await, so that a double click cannot send twice.
+    _sending = true;
+    try
+    {
+      var question = "";
+      if (!await Actions.RunAsync((ulong)GuildId, actor =>
+          {
+            var channel = Guilds.CheckPostable(actor, channelId);
+            if (!channel.Succeeded)
+            {
+              return Task.FromResult<Result>(channel.Error);
+            }
+
+            question = _roleIds.Count == 0
+              ? Texts["Send.Confirm", channel.Value.Name]
+              : Texts["Send.ConfirmWithRoles", channel.Value.Name, string.Join(", ", GetRoleNames(actor))];
+            return Task.FromResult(Guilds.CheckMentionable(actor, channelId, _roleIds));
+          })
+        || await Dialogs.ShowMessageBoxAsync(
+          Texts["Form.Title"], question, Texts["Send"], cancelText: Texts["Cancel"]) != true)
+      {
+        return;
+      }
+
+      var input = new AnnouncementInput(
+        _title, _description, _link, _thumbnail, GetRgb() is { } color ? $"#{color:X6}" : null)
+      {
+        RoleIds = [.. _roleIds],
+      };
+      var sent = await Actions.RunAsync(
+        (ulong)GuildId,
+        async actor => (await Announcements.SendAsync(actor, channelId, input)).Error is { } error ? error : Result.Success,
+        Texts["Sent.Website"]);
+      if (sent)
+      {
+        _title = _description = _link = _thumbnail = null;
+        _color = null;
+        _roleIds = [];
+        await GoToAsync(1);
+      }
+    }
+    finally
+    {
+      _sending = false;
+    }
+  }
+
+  private async Task GoToAsync(int page)
+  {
+    _page = page;
+    await Actions.RunAsync((ulong)GuildId, async actor =>
+    {
+      var history = await Announcements.GetHistoryAsync(actor, page);
+      _history = history.Value ?? _history;
+      return history.Succeeded ? Result.Success : history.Error;
+    });
+  }
+
+  private List<string> GetRoleNames(Actor actor) =>
+    _channelId is { } channelId && _roleIds.Count > 0
+      ? [.. Guilds.GetMentionableRoles(actor, channelId).Where(role => _roleIds.Contains(role.Id)).Select(role => role.DisplayName)]
+      : [];
+
+  private uint? GetRgb() => _color is null ? null : ((uint)_color.R << 16) | ((uint)_color.G << 8) | _color.B;
+
+  private string Format(DateTimeOffset time) => TimeZoneInfo.ConvertTime(time, _timeZone).ToString("g");
+}

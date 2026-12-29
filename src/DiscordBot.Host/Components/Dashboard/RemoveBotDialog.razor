@@ -1,0 +1,60 @@
+@inject DashboardActions Actions
+@inject GuildRemovalService Removal
+@inject IOptions<BotOptions> Options
+@inject NavigationManager Navigation
+@inject IStringLocalizer<WebTexts> Texts
+
+<MudDialog>
+  <DialogContent>
+    @if (ActiveModules.Count > 0)
+    {
+      <MudText GutterBottom="true">@Texts["Remove.Modules", string.Join(", ", ActiveModules)]</MudText>
+    }
+    @if (!Options.Value.AllowNewGuilds)
+    {
+      <MudAlert Severity="Severity.Warning" Class="mb-3">@Texts["Remove.CannotReturn"]</MudAlert>
+    }
+    <MudCheckBox @bind-Value="_deleteImmediately" Color="Color.Error" Label="@Texts["Remove.DeleteNow"]"
+                 Disabled="_running" />
+    <MudText Typo="Typo.body2" Class="mb-4">
+      @(_deleteImmediately
+        ? Texts["Remove.DeleteNow.Help"]
+        : Texts["Remove.DeleteLater.Help", GuildMembershipService.RetentionAfterLeaving.Days])
+    </MudText>
+    <MudTextField @bind-Value="_typedName" Label="@Texts["Remove.TypeName", Guild.Name]" Immediate="true"
+                  Variant="Variant.Outlined" Disabled="_running" autocomplete="off" />
+  </DialogContent>
+  <DialogActions>
+    <MudButton OnClick="() => Dialog.Cancel()" Disabled="_running">@Texts["Cancel"]</MudButton>
+    <MudButton Variant="Variant.Filled" Color="Color.Error" OnClick="RemoveAsync"
+               Disabled="@(_running || !GuildRemovalService.IsNameCorrect(Guild.Name, _typedName))">
+      @Texts["Remove.Button"]
+    </MudButton>
+  </DialogActions>
+</MudDialog>
+
+@code {
+  private string _typedName = "";
+  private bool _deleteImmediately;
+  private bool _running;
+
+  [CascadingParameter] private IMudDialogInstance Dialog { get; set; } = null!;
+
+  [Parameter, EditorRequired] public GuildInfo Guild { get; set; } = null!;
+  [Parameter, EditorRequired] public IReadOnlyList<string> ActiveModules { get; set; } = [];
+
+  private async Task RemoveAsync()
+  {
+    _running = true;
+    var removed = await Actions.RunAsync(
+      Guild.Id,
+      actor => Removal.RemoveAsync(actor, _typedName, _deleteImmediately),
+      Texts["Remove.Done", Guild.Name]);
+    _running = false;
+    if (removed)
+    {
+      Dialog.Close();
+      Navigation.NavigateTo("/dashboard");
+    }
+  }
+}

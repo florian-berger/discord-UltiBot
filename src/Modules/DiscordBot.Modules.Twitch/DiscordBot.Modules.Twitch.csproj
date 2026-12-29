@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <ItemGroup>
+    <PackageReference Include="TwitchLib.Api" />
+    <ProjectReference Include="../../DiscordBot.Abstractions/DiscordBot.Abstractions.csproj" />
+    <ProjectReference Include="../../DiscordBot.Web.Shared/DiscordBot.Web.Shared.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="rss.description" xml:space="preserve">
+    <value>RSS feeds of this server</value>
+  </data>
+  <data name="rss.add.description" xml:space="preserve">
+    <value>Posts new entries of a feed in a channel</value>
+  </data>
+  <data name="rss.add.url.description" xml:space="preserve">
+    <value>Address of the RSS or Atom feed</value>
+  </data>
+  <data name="rss.add.channel.description" xml:space="preserve">
+    <value>Where to post new entries, otherwise in the current channel</value>
+  </data>
+  <data name="rss.add.roles.description" xml:space="preserve">
+    <value>Roles to notify, for example: @Members @Events</value>
+  </data>
+  <data name="rss.list.description" xml:space="preserve">
+    <value>Shows the feeds of this server</value>
+  </data>
+  <data name="rss.remove.description" xml:space="preserve">
+    <value>Stops posting a feed</value>
+  </data>
+  <data name="rss.remove.feed.description" xml:space="preserve">
+    <value>Choose one of the suggested feeds</value>
+  </data>
+</root>

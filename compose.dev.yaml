@@ -1,0 +1,12 @@
+# Additions for development, used together with compose.yaml:
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+services:
+  app:
+    # A separate name, so that local builds are not confused with published images.
+    image: discord-bot:local
+    build: .
+
+  db:
+    # Reachable from the development machine only.
+    ports:
+      - "127.0.0.1:5432:5432"

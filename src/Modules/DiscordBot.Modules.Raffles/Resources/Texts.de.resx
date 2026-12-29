@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Module.Name" xml:space="preserve">
+    <value>Verlosungen</value>
+  </data>
+  <data name="Module.Description" xml:space="preserve">
+    <value>Mitglieder nehmen über einen Button teil, die Gewinner werden automatisch gezogen.</value>
+  </data>
+  <data name="Activity.One" xml:space="preserve">
+    <value>1 laufende Verlosung</value>
+  </data>
+  <data name="Activity.Many" xml:space="preserve">
+    <value>{0} laufende Verlosungen</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Neue Verlosung</value>
+  </data>
+  <data name="Create.Submit" xml:space="preserve">
+    <value>Erstellen und veröffentlichen</value>
+  </data>
+  <data name="Form.Title" xml:space="preserve">
+    <value>Neue Verlosung</value>
+  </data>
+  <data name="Form.Winners" xml:space="preserve">
+    <value>Anzahl der Gewinner (1 bis {0})</value>
+  </data>
+  <data name="Form.End" xml:space="preserve">
+    <value>Ende ({0})</value>
+  </data>
+  <data name="Form.End.Example" xml:space="preserve">
+    <value>Zum Beispiel: 3t 12h oder {0}</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Description.Help" xml:space="preserve">
+    <value>Du kannst die Formatierungen von Discord verwenden, zum Beispiel **fett**.</value>
+  </data>
+  <data name="Winners" xml:space="preserve">
+    <value>Anzahl der Gewinner</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>Ende</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Bild-URL</value>
+  </data>
+  <data name="Image.Help" xml:space="preserve">
+    <value>Optional. Adresse eines Bildes, die mit https:// beginnt</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="Preview.Empty" xml:space="preserve">
+    <value>Hier erscheint deine Verlosung, sobald du etwas schreibst.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Laufend</value>
+  </data>
+  <data name="Active.Empty" xml:space="preserve">
+    <value>Es gibt keine laufenden Verlosungen.</value>
+  </data>
+  <data name="Finished" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="Finished.Empty" xml:space="preserve">
+    <value>Es gibt keine beendeten Verlosungen.</value>
+  </data>
+  <data name="Finished.Note" xml:space="preserve">
+    <value>Beendete Verlosungen werden nach {0} Tagen gelöscht, einschließlich Teilnahmen und Gewinnern. Die Nachrichten in Discord bleiben.</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Entries" xml:space="preserve">
+    <value>Teilnahmen</value>
+  </data>
+  <data name="Entries.Count" xml:space="preserve">
+    <value>{0} Teilnahmen</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status.Pending" xml:space="preserve">
+    <value>Wird veröffentlicht</value>
+  </data>
+  <data name="Status.Active" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="Status.Drawn" xml:space="preserve">
+    <value>Noch nicht verkündet</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="Status.Cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="Created.At" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="TimeZone" xml:space="preserve">
+    <value>Zeitzone: {0}</value>
+  </data>
+  <data name="End.Now" xml:space="preserve">
+    <value>Jetzt ziehen</value>
+  </data>
+  <data name="End.Title" xml:space="preserve">
+    <value>Gewinner jetzt ziehen?</value>
+  </data>
+  <data name="End.Confirm" xml:space="preserve">
+    <value>Die Verlosung endet sofort. Die Gewinner werden in Discord verkündet und benachrichtigt.</value>
+  </data>
+  <data name="End.Yes" xml:space="preserve">
+    <value>Jetzt ziehen</value>
+  </data>
+  <data name="Cancel.Raffle" xml:space="preserve">
+    <value>Verlosung abbrechen</value>
+  </data>
+  <data name="Cancel.Title" xml:space="preserve">
+    <value>Diese Verlosung abbrechen?</value>
+  </data>
+  <data name="Cancel.Confirm" xml:space="preserve">
+    <value>Es werden keine Gewinner gezogen. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="Cancel.Yes" xml:space="preserve">
+    <value>Verlosung abbrechen</value>
+  </data>
+  <data name="Announce" xml:space="preserve">
+    <value>Gewinner jetzt verkünden</value>
+  </data>
+  <data name="Announced" xml:space="preserve">
+    <value>Die Gewinner wurden verkündet.</value>
+  </data>
+  <data name="NotAnnounced" xml:space="preserve">
+    <value>Die Gewinner konnten in Discord nicht verkündet werden.</value>
+  </data>
+  <data name="NotAnnounced.Retry" xml:space="preserve">
+    <value>Die Gewinner konnten in Discord noch nicht verkündet werden. Der Bot versucht es einen Tag lang jede Stunde erneut.</value>
+  </data>
+  <data name="Replaced" xml:space="preserve">
+    <value>(ersetzt)</value>
+  </data>
+  <data name="Reroll" xml:space="preserve">
+    <value>Jemand anderen ziehen</value>
+  </data>
+  <data name="Reroll.Confirm" xml:space="preserve">
+    <value>Jemand anderen anstelle von {0} ziehen? Der neue Gewinner wird in Discord verkündet und benachrichtigt. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="Rerolled" xml:space="preserve">
+    <value>Neu gezogen wurde **{0}**.</value>
+  </data>
+  <data name="Rerolled.Website" xml:space="preserve">
+    <value>Es wurde jemand anderes gezogen.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Deine Verlosung ist in {0} erschienen: {1}</value>
+  </data>
+  <data name="Created.Website" xml:space="preserve">
+    <value>Deine Verlosung ist erschienen.</value>
+  </data>
+  <data name="Ended" xml:space="preserve">
+    <value>Die Gewinner wurden gezogen und verkündet.</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Die Verlosung wurde abgebrochen.</value>
+  </data>
+  <data name="List.Line" xml:space="preserve">
+    <value>{0}, {2} Teilnahmen, endet {3}: {1}</value>
+  </data>
+  <data name="List.LineDrawn" xml:space="preserve">
+    <value>{0}, {2} Teilnahmen, endete {3}, Gewinner noch nicht verkündet: {1}</value>
+  </data>
+  <data name="List.More" xml:space="preserve">
+    <value>… und {0} weitere. Die Website zeigt alle.</value>
+  </data>
+  <data name="Entered" xml:space="preserve">
+    <value>Du nimmst an der Verlosung teil. Viel Glück! Sie endet {0}.</value>
+  </data>
+  <data name="Entered.Already" xml:space="preserve">
+    <value>Du nimmst bereits an dieser Verlosung teil.</value>
+  </data>
+  <data name="Leave" xml:space="preserve">
+    <value>Teilnahme zurückziehen</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>Du nimmst nicht mehr an der Verlosung teil.</value>
+  </data>
+  <data name="Participants" xml:space="preserve">
+    <value>Teilnehmer</value>
+  </data>
+  <data name="Participants.Empty" xml:space="preserve">
+    <value>Bisher nimmt niemand teil.</value>
+  </data>
+  <data name="UserId" xml:space="preserve">
+    <value>Benutzer-ID</value>
+  </data>
+  <data name="Entered.At" xml:space="preserve">
+    <value>Teilnahme seit</value>
+  </data>
+  <data name="Name.Unknown" xml:space="preserve">
+    <value>Name nicht gespeichert</value>
+  </data>
+  <data name="Post.Winners" xml:space="preserve">
+    <value>Anzahl der Gewinner</value>
+  </data>
+  <data name="Post.Entries" xml:space="preserve">
+    <value>Teilnahmen</value>
+  </data>
+  <data name="Post.Ends" xml:space="preserve">
+    <value>Endet</value>
+  </data>
+  <data name="Post.Ended" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="Post.Enter" xml:space="preserve">
+    <value>Teilnehmen</value>
+  </data>
+  <data name="Post.Closed" xml:space="preserve">
+    <value>Verlosung beendet</value>
+  </data>
+  <data name="Post.Cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="Post.Cancelled.Text" xml:space="preserve">
+    <value>Diese Verlosung wurde abgebrochen. Es wurden keine Gewinner gezogen.</value>
+  </data>
+  <data name="Post.Drawn" xml:space="preserve">
+    <value>Gewinner</value>
+  </data>
+  <data name="Post.NoWinners" xml:space="preserve">
+    <value>Es konnte niemand gezogen werden.</value>
+  </data>
+  <data name="Result.One" xml:space="preserve">
+    <value>🎉 Herzlichen Glückwunsch {1}! Du hast die Verlosung {0} gewonnen.</value>
+  </data>
+  <data name="Result.Many" xml:space="preserve">
+    <value>🎉 Herzlichen Glückwunsch {1}! Ihr habt die Verlosung {0} gewonnen.</value>
+  </data>
+  <data name="Result.Reroll" xml:space="preserve">
+    <value>🎉 Neue Ziehung bei der Verlosung {0}: Herzlichen Glückwunsch {1}, du hast gewonnen!</value>
+  </data>
+  <data name="Result.NoWinners" xml:space="preserve">
+    <value>Die Verlosung {0} ist ohne Gewinner zu Ende gegangen, weil niemand teilgenommen hat.</value>
+  </data>
+  <data name="Audit.raffles.created" xml:space="preserve">
+    <value>Verlosung erstellt</value>
+  </data>
+  <data name="Audit.raffles.ended" xml:space="preserve">
+    <value>Verlosung vorzeitig beendet</value>
+  </data>
+  <data name="Audit.raffles.cancelled" xml:space="preserve">
+    <value>Verlosung abgebrochen</value>
+  </data>
+  <data name="Audit.raffles.rerolled" xml:space="preserve">
+    <value>Gewinner einer Verlosung ersetzt</value>
+  </data>
+  <data name="Error.raffles.name_missing" xml:space="preserve">
+    <value>Bitte gib einen Namen ein.</value>
+  </data>
+  <data name="Error.raffles.name_too_long" xml:space="preserve">
+    <value>Der Name darf höchstens {0} Zeichen lang sein.</value>
+  </data>
+  <data name="Error.raffles.description_missing" xml:space="preserve">
+    <value>Bitte gib eine Beschreibung ein.</value>
+  </data>
+  <data name="Error.raffles.description_too_long" xml:space="preserve">
+    <value>Die Beschreibung darf höchstens {0} Zeichen lang sein.</value>
+  </data>
+  <data name="Error.raffles.invalid_winner_count" xml:space="preserve">
+    <value>Die Anzahl der Gewinner muss zwischen 1 und {0} liegen.</value>
+  </data>
+  <data name="Error.raffles.invalid_end" xml:space="preserve">
+    <value>Das Ende muss eine Dauer wie 3t 12h oder ein Datum wie 31.01.2027 20:00 sein.</value>
+  </data>
+  <data name="Error.raffles.end_out_of_range" xml:space="preserve">
+    <value>Das Ende muss mindestens eine Minute und höchstens ein Jahr in der Zukunft liegen.</value>
+  </data>
+  <data name="Error.raffles.invalid_image" xml:space="preserve">
+    <value>Die Bild-URL muss eine vollständige Adresse sein, die mit https:// beginnt.</value>
+  </data>
+  <data name="Error.raffles.too_many" xml:space="preserve">
+    <value>Dieser Server hat bereits die Höchstzahl von {0} laufenden Verlosungen.</value>
+  </data>
+  <data name="Error.raffles.not_found" xml:space="preserve">
+    <value>Diese Verlosung gibt es nicht. Bitte wähle in Discord einen der Vorschläge.</value>
+  </data>
+  <data name="Error.raffles.gone" xml:space="preserve">
+    <value>Diese Verlosung gibt es nicht mehr.</value>
+  </data>
+  <data name="Error.raffles.closed" xml:space="preserve">
+    <value>Diese Verlosung ist bereits beendet.</value>
+  </data>
+  <data name="Error.raffles.already_finished" xml:space="preserve">
+    <value>Diese Verlosung wurde bereits gezogen oder abgebrochen.</value>
+  </data>
+  <data name="Error.raffles.not_completed" xml:space="preserve">
+    <value>Das geht erst, wenn die Gewinner verkündet sind. Bitte versuche es gleich noch einmal.</value>
+  </data>
+  <data name="Error.raffles.no_winners" xml:space="preserve">
+    <value>Diese Verlosung hat keine Gewinner.</value>
+  </data>
+  <data name="Error.raffles.choose_winner" xml:space="preserve">
+    <value>Diese Verlosung hat mehrere Gewinner. Bitte wähle mit dem Parameter „user“ aus, wer ersetzt werden soll.</value>
+  </data>
+  <data name="Error.raffles.not_a_winner" xml:space="preserve">
+    <value>Dieses Mitglied gehört nicht zu den aktuellen Gewinnern der Verlosung.</value>
+  </data>
+  <data name="Error.raffles.no_candidates" xml:space="preserve">
+    <value>Es gibt niemanden mehr, der gezogen werden könnte.</value>
+  </data>
+  <data name="Error.raffles.draw_postponed" xml:space="preserve">
+    <value>Die Verlosung ist beendet, aber Discord ist zurzeit nicht erreichbar. Die Gewinner werden in einigen Minuten automatisch gezogen.</value>
+  </data>
+  <data name="Error.raffles.result_postponed" xml:space="preserve">
+    <value>Die Gewinner sind gezogen, konnten aber noch nicht im Kanal verkündet werden. Du siehst sie auf der Website.</value>
+  </data>
+  <data name="Statistics.Running" xml:space="preserve">
+    <value>Laufende Verlosungen</value>
+  </data>
+  <data name="Statistics.Finished" xml:space="preserve">
+    <value>Beendete Verlosungen</value>
+  </data>
+  <data name="Statistics.Entries" xml:space="preserve">
+    <value>Gespeicherte Teilnahmen</value>
+  </data>
+</root>

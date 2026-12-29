@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DiscordBot.Abstractions/DiscordBot.Abstractions.csproj" />
+    <Project Path="src/DiscordBot.Core/DiscordBot.Core.csproj" />
+    <Project Path="src/DiscordBot.Gateway/DiscordBot.Gateway.csproj" />
+    <Project Path="src/DiscordBot.Host/DiscordBot.Host.csproj" />
+    <Project Path="src/DiscordBot.Web.Shared/DiscordBot.Web.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/DiscordBot.Modules.Announcements/DiscordBot.Modules.Announcements.csproj" />
+    <Project Path="src/Modules/DiscordBot.Modules.Raffles/DiscordBot.Modules.Raffles.csproj" />
+    <Project Path="src/Modules/DiscordBot.Modules.Rss/DiscordBot.Modules.Rss.csproj" />
+    <Project Path="src/Modules/DiscordBot.Modules.Twitch/DiscordBot.Modules.Twitch.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DiscordBot.IntegrationTests/DiscordBot.IntegrationTests.csproj" />
+    <Project Path="tests/DiscordBot.UnitTests/DiscordBot.UnitTests.csproj" />
+  </Folder>
+</Solution>

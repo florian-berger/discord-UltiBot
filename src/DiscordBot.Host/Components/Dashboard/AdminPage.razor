@@ -1,0 +1,165 @@
+@* Numbers for the operators of this installation. Never show names or other content of servers here. *@
+@page "/dashboard/admin"
+@using DiscordBot.Core.Statistics
+@inject IErrorLocalizer Errors
+@inject IGatewayStatus Gateway
+@inject ModuleTexts ModuleTexts
+@inject NavigationManager Navigation
+@inject IOptions<BotOptions> Options
+@inject GlobalStatisticsService Statistics
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Texts["Admin"]</PageTitle>
+
+@if (_error is not null)
+{
+  <MudAlert Severity="Severity.Error" Class="mb-4">@Errors.Localize(_error)</MudAlert>
+}
+@if (_loaded is null)
+{
+  if (_error is null)
+  {
+    <MudProgressLinear Indeterminate="true" />
+  }
+}
+else
+{
+  <div class="page-header">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@Texts["Admin"]</MudText>
+    <MudButton StartIcon="@Icons.Material.Filled.Refresh" OnClick="LoadAsync" Disabled="_loading">
+      @Texts["Refresh"]
+    </MudButton>
+  </div>
+  <MudText Class="mb-6">@Texts["Admin.Intro"]</MudText>
+
+  <div class="cards mb-8">
+    <MudPaper Class="pa-4">
+      <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Servers"]</MudText>
+      <dl class="facts counts">
+        <dt>@Texts["Admin.Servers.Current"]</dt><dd>@Number(_loaded.Servers.Current)</dd>
+        <dt>@Texts["Admin.Servers.Recent", GlobalStatisticsService.RecentPeriod.Days]</dt><dd>@Number(_loaded.Servers.JoinedRecently)</dd>
+        <dt>@Texts["Admin.Servers.Left"]</dt><dd>@Number(_loaded.Servers.Left)</dd>
+      </dl>
+    </MudPaper>
+    <MudPaper Class="pa-4">
+      <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Admin.Logins"]</MudText>
+      <dl class="facts counts">
+        <dt>@Texts["Admin.Logins.Users"]</dt><dd>@Number(_loaded.Logins.Users)</dd>
+        <dt>@Texts["Admin.Logins.Sessions"]</dt><dd>@Number(_loaded.Logins.Sessions)</dd>
+      </dl>
+    </MudPaper>
+    <MudPaper Class="pa-4">
+      <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Admin.App"]</MudText>
+      <dl class="facts">
+        <dt>Discord</dt><dd>@Texts[Gateway.IsConnected ? "Admin.Connected" : "Admin.Disconnected"]</dd>
+        <dt>@Texts["Admin.StartedAt"]</dt><dd>@Time(_loaded.App.StartedAt)</dd>
+        <dt>@Texts["Admin.Memory"]</dt><dd>@Size(_loaded.App.Memory)</dd>
+        <dt>.NET</dt><dd>@Environment.Version</dd>
+      </dl>
+    </MudPaper>
+  </div>
+
+  <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-1">@Texts["Admin.Modules"]</MudText>
+  <MudText Typo="Typo.body2" Class="mb-4">@Texts["Admin.Modules.Note"]</MudText>
+  <div class="cards mb-8">
+    @foreach (var usage in _loaded.Modules)
+    {
+      <MudPaper Class="pa-4" @key="usage.Module.Id">
+        <MudText Typo="Typo.h6" HtmlTag="h3" Class="mb-3">@ModuleTexts.Name(usage.Module)</MudText>
+        @if (!usage.Module.Availability.IsAvailable)
+        {
+          <MudText Typo="Typo.body2" Class="mb-3"><em>@ModuleTexts.UnavailableReason(usage.Module)</em></MudText>
+        }
+        <dl class="facts counts">
+          <dt>@Texts["Admin.Modules.Servers"]</dt><dd>@Number(usage.Servers)</dd>
+          @foreach (var value in usage.Values ?? [])
+          {
+            <dt>@value.Label</dt><dd>@Number(value.Value)</dd>
+          }
+        </dl>
+        @if (usage.Values is null)
+        {
+          <MudText Typo="Typo.body2" Color="Color.Error">@Texts["Admin.Modules.Failed"]</MudText>
+        }
+      </MudPaper>
+    }
+  </div>
+
+  <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-4">@Texts["Admin.Database"]</MudText>
+  <MudPaper Class="pa-4 mb-4">
+    <dl class="facts">
+      <dt>PostgreSQL</dt><dd>@_loaded.Database.Version</dd>
+      <dt>@Texts["Admin.StartedAt"]</dt><dd>@Time(_loaded.Database.StartedAt)</dd>
+      <dt>@Texts["Admin.Size"]</dt><dd>@Size(_loaded.Database.Size)</dd>
+      <dt>@Texts["Admin.Connections"]</dt>
+      <dd>@Texts["Admin.Connections.Value", Number(_loaded.Database.Connections), Number(_loaded.Database.MaxConnections)]</dd>
+    </dl>
+  </MudPaper>
+  <MudSimpleTable Hover="true" Dense="true" Class="mb-4">
+    <thead>
+      <tr>
+        <th>@Texts["Admin.Table"]</th>
+        <th class="number">@Texts["Admin.Rows"]</th>
+        <th class="number">@Texts["Admin.Size"]</th>
+      </tr>
+    </thead>
+    <tbody>
+      @foreach (var table in _loaded.Database.Tables)
+      {
+        <tr @key="(table.Schema, table.Name)">
+          <td class="table-name">@table.Schema.@table.Name</td>
+          <td class="number">@Number(table.Rows)</td>
+          <td class="number">@Size(table.Size)</td>
+        </tr>
+      }
+    </tbody>
+  </MudSimpleTable>
+  <MudText Typo="Typo.caption">@Texts["TimeZoneNote", Options.Value.DefaultTimeZone]</MudText>
+}
+
+@code {
+  private static readonly string[] _units = ["KB", "MB", "GB", "TB"];
+
+  private GlobalStatistics? _loaded;
+  private Error? _error;
+  private bool _loading;
+
+  [CascadingParameter] private Task<AuthenticationState> Authentication { get; set; } = null!;
+
+  protected override Task OnInitializedAsync() => LoadAsync();
+
+  private async Task LoadAsync()
+  {
+    _loading = true;
+    var result = await Statistics.GetAsync((await Authentication).User.GetUserId());
+    _loading = false;
+    if (result.Error?.Code == ErrorCodes.AccessDenied)
+    {
+      // Looks the same as a page that does not exist.
+      _loaded = null;
+      Navigation.NotFound();
+      return;
+    }
+
+    _error = result.Error;
+    _loaded = result.Value ?? _loaded;
+  }
+
+  private static string Number(long value) => value.ToString("N0");
+
+  private static string Size(long bytes)
+  {
+    var size = bytes / 1024d;
+    var unit = 0;
+    while (size >= 1024 && unit < _units.Length - 1)
+    {
+      size /= 1024;
+      unit++;
+    }
+
+    return $"{size.ToString(unit == 0 ? "N0" : "N1")} {_units[unit]}";
+  }
+
+  private string Time(DateTimeOffset time) =>
+    TimeZoneInfo.ConvertTime(time, TimeZoneInfo.FindSystemTimeZoneById(Options.Value.DefaultTimeZone)).ToString("g");
+}

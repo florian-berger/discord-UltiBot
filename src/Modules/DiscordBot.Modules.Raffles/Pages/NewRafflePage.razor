@@ -1,0 +1,125 @@
+@page "/dashboard/{GuildId:long}/raffles/new"
+@inject DashboardActions Actions
+@inject IErrorLocalizer Errors
+@inject IGatewayStatus Gateway
+@inject IGuildSettings Settings
+@inject NavigationManager Navigation
+@inject RaffleService Raffles
+@inject IStringLocalizer<Texts> Texts
+@inject TimeProvider Time
+
+<GuildModulePage GuildId="(ulong)GuildId" ModuleId="@RafflesModule.Id" Title="@Texts["Form.Title"]" Load="LoadAsync">
+  <div class="with-preview">
+    <MudPaper Class="pa-4 fields">
+      <ChannelPicker GuildId="(ulong)GuildId" @bind-Value="_channelId" />
+      <MudTextField @bind-Value="_name" Label="@Texts["Name"]" Variant="Variant.Outlined" Immediate="true"
+                    DebounceInterval="200" Counter="RaffleInput.MaxNameLength" MaxLength="RaffleInput.MaxNameLength"
+                    Disabled="_creating" />
+      <MudTextField @bind-Value="_description" Label="@Texts["Description"]" Variant="Variant.Outlined" Lines="8"
+                    Immediate="true" DebounceInterval="200" Counter="RaffleInput.MaxDescriptionLength"
+                    MaxLength="RaffleInput.MaxDescriptionLength" HelperText="@Texts["Description.Help"]"
+                    Disabled="_creating" />
+      <MudNumericField @bind-Value="_winners" Label="@Texts["Winners"]" Variant="Variant.Outlined" Min="1"
+                       Max="RaffleInput.MaxWinners" Disabled="_creating" />
+      <MudTextField @bind-Value="_end" Label="@Texts["End"]" Variant="Variant.Outlined" ShrinkLabel="true"
+                    InputType="InputType.DateTimeLocal" Immediate="true" Disabled="_creating"
+                    HelperText="@Texts["TimeZone", _timeZone.Id]"
+                    Error="@(EndError is not null)" ErrorText="@(EndError is { } error ? Errors.Localize(error) : null)" />
+      <MudTextField @bind-Value="_image" Label="@Texts["Image"]" Variant="Variant.Outlined" Placeholder="https://"
+                    MaxLength="ImageUrls.MaxLength" HelperText="@Texts["Image.Help"]" Disabled="_creating"
+                    Error="@HasImageError" ErrorText="@Errors.Localize(new Error(RaffleErrors.InvalidImage))" />
+      <div>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!CanCreate)" OnClick="CreateAsync">
+          @Texts["Create.Submit"]
+        </MudButton>
+        <MudButton Href="@ListAddress" Disabled="_creating">@Texts["Back"]</MudButton>
+      </div>
+    </MudPaper>
+    <section class="preview" aria-label="@Texts["Preview"]">
+      <MudText Typo="Typo.subtitle2" Class="mb-2">@Texts["Preview"]</MudText>
+      @if (string.IsNullOrWhiteSpace(_name) && string.IsNullOrWhiteSpace(_description))
+      {
+        <MudText Typo="Typo.body2">@Texts["Preview.Empty"]</MudText>
+      }
+      else
+      {
+        <EmbedPreview Title="@_name" Description="@_description" Color="0x57F287" ImageUrl="@PreviewImage"
+                      Fields="GetFields()" />
+      }
+    </section>
+  </div>
+</GuildModulePage>
+
+@code {
+  private TimeZoneInfo _timeZone = TimeZoneInfo.Utc;
+  private DateTimeOffset _openedAt;
+  private ulong? _channelId;
+  private string? _name;
+  private string? _description;
+  private int _winners = 1;
+
+  /// <summary>As sent by the browser, e.g. "2027-01-31T20:00:00", in the time zone of the server.</summary>
+  private string? _end;
+  private string? _image;
+  private bool _creating;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private string ListAddress => $"/dashboard/{GuildId}/raffles";
+
+  private bool CanCreate => !_creating && Gateway.IsConnected && _channelId is not null
+    && !string.IsNullOrWhiteSpace(_name) && !string.IsNullOrWhiteSpace(_description)
+    && !string.IsNullOrWhiteSpace(_end) && EndError is null && !HasImageError;
+
+  private DateTimeOffset? End => RaffleEnd.Parse(_end, Time.GetUtcNow(), _timeZone);
+
+  private Error? EndError =>
+    string.IsNullOrWhiteSpace(_end) ? null
+    : End is not { } end ? new Error(RaffleErrors.InvalidEnd)
+    : end < Time.GetUtcNow() + RaffleInput.MinDuration || end > Time.GetUtcNow() + RaffleInput.MaxDuration
+      ? new Error(RaffleErrors.EndOutOfRange)
+    : null;
+
+  private bool HasImageError => !string.IsNullOrWhiteSpace(_image) && !ImageUrls.IsValid(_image.Trim());
+
+  // With a timestamp as in Discord, but always the same one, so that typing does not load the image again.
+  private string? PreviewImage =>
+    string.IsNullOrWhiteSpace(_image) || HasImageError ? null : ImageUrls.WithTimestamp(_image.Trim(), _openedAt);
+
+  private async Task LoadAsync(Actor actor)
+  {
+    _openedAt = Time.GetUtcNow();
+    _timeZone = (await Settings.GetAsync(actor.GuildId)).TimeZone;
+    _end = TimeZoneInfo.ConvertTime(_openedAt.AddDays(7), _timeZone).Date.AddHours(20)
+      .ToString("yyyy-MM-dd'T'HH:mm", CultureInfo.InvariantCulture);
+  }
+
+  private List<EmbedField> GetFields() =>
+  [
+    new(Texts["Post.Winners"], _winners.ToString(), Inline: true),
+    new(Texts["Post.Entries"], "0", Inline: true),
+    new(Texts["Post.Ends"], End is { } end ? TimeZoneInfo.ConvertTime(end, _timeZone).ToString("g") : "–"),
+  ];
+
+  private async Task CreateAsync()
+  {
+    if (!CanCreate || _channelId is not { } channelId)
+    {
+      return;
+    }
+
+    // Locked before the first await, so that a double click cannot create two raffles.
+    _creating = true;
+    var input = new RaffleInput(
+      _name, _description, _winners.ToString(CultureInfo.InvariantCulture), _end, _image);
+    var created = await Actions.RunAsync(
+      (ulong)GuildId,
+      async actor => (await Raffles.CreateAsync(actor, channelId, input)).Error is { } error ? error : Result.Success,
+      Texts["Created.Website"]);
+    _creating = false;
+    if (created)
+    {
+      Navigation.NavigateTo(ListAddress);
+    }
+  }
+}

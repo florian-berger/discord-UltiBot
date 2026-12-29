@@ -1,0 +1,27 @@
+@inject LegalTexts Legal
+@inject MarkdownRenderer Markdown
+@inject NavigationManager Navigation
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Texts[TitleKey]</PageTitle>
+
+@if (_text is not null)
+{
+  <article class="text-content">@Markdown.Render(_text)</article>
+}
+
+@code {
+  private string? _text;
+
+  [Parameter, EditorRequired] public string Document { get; set; } = "";
+  [Parameter, EditorRequired] public string TitleKey { get; set; } = "";
+
+  protected override async Task OnInitializedAsync()
+  {
+    _text = await Legal.FindAsync(Document);
+    if (_text is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}

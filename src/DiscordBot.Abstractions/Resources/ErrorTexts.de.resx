@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="unexpected" xml:space="preserve">
+    <value>Etwas ist schiefgelaufen. Bitte versuche es später erneut.</value>
+  </data>
+  <data name="guild.not_found" xml:space="preserve">
+    <value>Der Bot ist nicht auf diesem Server oder der Server ist gerade nicht erreichbar.</value>
+  </data>
+  <data name="access.denied" xml:space="preserve">
+    <value>Du hast dafür keine Berechtigung.</value>
+  </data>
+  <data name="module.not_found" xml:space="preserve">
+    <value>Diese Funktion gibt es nicht.</value>
+  </data>
+  <data name="module.unavailable" xml:space="preserve">
+    <value>Dieses Modul ist in dieser Installation nicht verfügbar.</value>
+  </data>
+  <data name="module.disabled" xml:space="preserve">
+    <value>Dieses Modul ist auf diesem Server ausgeschaltet.</value>
+  </data>
+  <data name="role.not_found" xml:space="preserve">
+    <value>Diese Rolle gibt es nicht oder sie kann nicht ausgewählt werden.</value>
+  </data>
+  <data name="role.cannot_mention" xml:space="preserve">
+    <value>Du darfst {0} in diesem Kanal nicht erwähnen.</value>
+  </data>
+  <data name="role.bot_cannot_mention" xml:space="preserve">
+    <value>Der Bot kann {0} nicht benachrichtigen. Erlaube entweder allen, diese Rolle zu erwähnen, oder gib dem Bot die Berechtigung „@everyone, @here und alle Rollen erwähnen“.</value>
+  </data>
+  <data name="role.invalid_mentions" xml:space="preserve">
+    <value>Bitte gib nur Rollen an, zum Beispiel: @Mitglieder @Events</value>
+  </data>
+  <data name="role.too_many" xml:space="preserve">
+    <value>Du kannst höchstens {0} Rollen auswählen.</value>
+  </data>
+  <data name="channel.not_found" xml:space="preserve">
+    <value>Diesen Kanal gibt es nicht oder du kannst dort nicht schreiben.</value>
+  </data>
+  <data name="channel.bot_cannot_post" xml:space="preserve">
+    <value>Der Bot braucht in #{0} die Berechtigungen „Kanal ansehen“, „Nachrichten senden“ und „Links einbetten“.</value>
+  </data>
+  <data name="discord.unavailable" xml:space="preserve">
+    <value>Discord ist gerade nicht erreichbar. Bitte versuche es später erneut.</value>
+  </data>
+  <data name="discord.missing_access" xml:space="preserve">
+    <value>Der Bot hat in diesem Kanal nicht die nötigen Berechtigungen.</value>
+  </data>
+  <data name="discord.target_gone" xml:space="preserve">
+    <value>Den Kanal oder die Nachricht gibt es nicht mehr.</value>
+  </data>
+  <data name="discord.rejected" xml:space="preserve">
+    <value>Discord hat die Nachricht nicht angenommen. Bitte prüfe deine Eingaben.</value>
+  </data>
+  <data name="session.ended" xml:space="preserve">
+    <value>Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.</value>
+  </data>
+  <data name="guild.name_mismatch" xml:space="preserve">
+    <value>Der Servername stimmt nicht überein.</value>
+  </data>
+  <data name="form.expired" xml:space="preserve">
+    <value>Deine Eingaben sind nicht mehr verfügbar. Bitte verwende den Befehl erneut.</value>
+  </data>
+  <data name="text.too_long" xml:space="preserve">
+    <value>Der Text darf höchstens {0} Zeichen lang sein.</value>
+  </data>
+  <data name="settings.invalid_language" xml:space="preserve">
+    <value>Diese Sprache ist nicht verfügbar.</value>
+  </data>
+  <data name="settings.invalid_time_zone" xml:space="preserve">
+    <value>Diese Zeitzone gibt es nicht.</value>
+  </data>
+  <data name="bot.cannot_change_nickname" xml:space="preserve">
+    <value>Der Bot benötigt auf diesem Server die Berechtigung „Nickname ändern“.</value>
+  </data>
+  <data name="bot.profile_rejected" xml:space="preserve">
+    <value>Discord hat diesen Text nicht angenommen. Einige Wörter sind reserviert oder nicht erlaubt.</value>
+  </data>
+</root>

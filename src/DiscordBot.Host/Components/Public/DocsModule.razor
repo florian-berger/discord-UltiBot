@@ -1,0 +1,48 @@
+@page "/docs/modules/{ModuleId}"
+@using DiscordBot.Gateway.Commands
+@inject CommandOverview Commands
+@inject MarkdownRenderer Markdown
+@inject ModuleRegistry Registry
+@inject ModuleTexts ModuleTexts
+@inject NavigationManager Navigation
+@inject IStringLocalizer<WebTexts> Texts
+
+@if (_module is not null)
+{
+  <DocsFrame Title="@ModuleTexts.Name(_module)">
+    @Markdown.Render(Documentation.FindModule(_module.Assembly) ?? "")
+    @if (_commands.Count > 0)
+    {
+      <h2>@Texts["Docs.Commands"]</h2>
+      <table>
+        <thead><tr><th>@Texts["Docs.Command"]</th><th>@Texts["Docs.CommandDescription"]</th></tr></thead>
+        <tbody>
+          @foreach (var command in _commands)
+          {
+            <tr><td><code>@command.Usage</code></td><td>@command.Description</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </DocsFrame>
+}
+
+@code {
+  private RegisteredModule? _module;
+  private IReadOnlyList<CommandHelp> _commands = [];
+
+  [Parameter] public string ModuleId { get; set; } = "";
+
+  protected override void OnParametersSet()
+  {
+    if (Registry.Find(ModuleId) is { Availability.IsAvailable: true } module)
+    {
+      _module = module;
+      _commands = Commands.GetCommands(ModuleId);
+    }
+    else
+    {
+      Navigation.NotFound();
+    }
+  }
+}

@@ -1,0 +1,7 @@
+@page "/dashboard/not-found"
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Texts["Error.404.Title"]</PageTitle>
+<MudText Typo="Typo.h4" HtmlTag="h1" GutterBottom="true">@Texts["Error.404.Title"]</MudText>
+<MudText Class="mb-4">@Texts["Error.404.Text"]</MudText>
+<MudButton Href="/dashboard" Variant="Variant.Filled" Color="Color.Primary">@Texts["Servers.All"]</MudButton>

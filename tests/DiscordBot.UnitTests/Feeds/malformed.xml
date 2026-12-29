@@ -1,0 +1,13 @@
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE rss [<!ENTITY secret SYSTEM "file:///etc/passwd">]>
+<rss version="0.91">
+<channel>
+<title>Q&A&nbsp;Corner</title>
+<link>not a link at all: ???</link>
+<item><title>Caf&eacute; & more &unknown;</title><link>https://example.com/?a=1&b=2</link><pubDate>Montag, 1. M&auml;rz</pubDate><dc:creator>Undeclared</dc:creator><description><![CDATA[Stays & <b>fine</b>]]></description></item>
+<item><description>Only a text</description><link>javascript:alert(1)</link></item>
+<item></item>
+</channel>
+</rss>

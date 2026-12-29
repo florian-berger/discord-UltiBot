@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="raffle.description" xml:space="preserve">
+    <value>Verlosungen dieses Servers</value>
+  </data>
+  <data name="raffle.create.description" xml:space="preserve">
+    <value>Erstellt eine Verlosung über ein Formular</value>
+  </data>
+  <data name="raffle.create.channel.description" xml:space="preserve">
+    <value>Wo sie erscheinen soll, sonst im aktuellen Kanal</value>
+  </data>
+  <data name="raffle.list.description" xml:space="preserve">
+    <value>Zeigt die laufenden Verlosungen</value>
+  </data>
+  <data name="raffle.end.description" xml:space="preserve">
+    <value>Beendet eine Verlosung sofort und zieht die Gewinner</value>
+  </data>
+  <data name="raffle.end.raffle.description" xml:space="preserve">
+    <value>Wähle eine der vorgeschlagenen Verlosungen</value>
+  </data>
+  <data name="raffle.cancel.description" xml:space="preserve">
+    <value>Bricht eine Verlosung ab, ohne Gewinner zu ziehen</value>
+  </data>
+  <data name="raffle.cancel.raffle.description" xml:space="preserve">
+    <value>Wähle eine der vorgeschlagenen Verlosungen</value>
+  </data>
+  <data name="raffle.reroll.description" xml:space="preserve">
+    <value>Zieht jemand anderen anstelle eines Gewinners</value>
+  </data>
+  <data name="raffle.reroll.raffle.description" xml:space="preserve">
+    <value>Wähle eine der vorgeschlagenen Verlosungen</value>
+  </data>
+  <data name="raffle.reroll.user.description" xml:space="preserve">
+    <value>Wer ersetzt werden soll, nötig bei mehreren Gewinnern</value>
+  </data>
+</root>

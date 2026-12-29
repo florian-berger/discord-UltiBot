@@ -1,0 +1,61 @@
+@* Frame for the core pages of a server. Users without access get the same page as for unknown servers. *@
+@inject GuildAccessService Access
+@inject NavigationManager Navigation
+
+<PageTitle>@Title</PageTitle>
+
+@if (_access is null)
+{
+  <MudProgressLinear Indeterminate="true" />
+}
+else
+{
+  <div class="page-header">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@Title</MudText>
+  </div>
+  @ChildContent(_access)
+}
+
+@code {
+  private GuildAccess? _access;
+
+  [CascadingParameter] private Task<AuthenticationState> Authentication { get; set; } = null!;
+
+  [Parameter, EditorRequired] public long GuildId { get; set; }
+  [Parameter, EditorRequired] public string Title { get; set; } = "";
+  [Parameter] public bool AdminOnly { get; set; }
+
+  /// <summary>Called before the content is shown, for loading what the page needs.</summary>
+  [Parameter] public Func<GuildAccess, Task>? Load { get; set; }
+
+  [Parameter, EditorRequired] public RenderFragment<GuildAccess> ChildContent { get; set; } = null!;
+
+  protected override async Task OnParametersSetAsync()
+  {
+    if (_access?.Guild.Id != (ulong)GuildId)
+    {
+      _access = null;
+      await ReloadAsync();
+    }
+  }
+
+  public async Task ReloadAsync()
+  {
+    var access = (await Authentication).User.GetUserId() is { } userId
+      ? await Access.FindAsync((ulong)GuildId, userId)
+      : null;
+    if (access is null || (AdminOnly && !access.IsAdmin))
+    {
+      Navigation.NotFound();
+      return;
+    }
+
+    if (Load is not null)
+    {
+      await Load(access);
+    }
+
+    _access = access;
+    StateHasChanged();
+  }
+}

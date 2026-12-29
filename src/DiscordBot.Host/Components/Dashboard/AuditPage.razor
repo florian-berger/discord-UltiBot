@@ -1,0 +1,113 @@
+@page "/dashboard/{GuildId:long}/audit"
+@using DiscordBot.Core.Auditing
+@inject AuditFormatter Formatter
+@inject AuditLogReader Reader
+@inject DashboardActions Actions
+@inject GuildSettingsService Settings
+@inject IOptions<BotOptions> Options
+@inject IStringLocalizer<WebTexts> Texts
+
+<GuildPage GuildId="GuildId" Title="@Texts["AuditLog"]" AdminOnly="true" Load="LoadAsync">
+  <MudText Typo="Typo.body2" Class="mb-4">@Texts["AuditLog.Retention", Options.Value.AuditLogRetentionDays]</MudText>
+  <div class="form-row mb-4">
+    <MudSelect T="string" Value="_filter.Action" Label="@Texts["AuditLog.Action"]" Variant="Variant.Outlined"
+               Clearable="true" ValueChanged="action => ChangeFilterAsync(_filter with { Action = action })"
+               ToStringFunc="@(action => action is null ? "" : Formatter.Action(action))">
+      @foreach (var action in _choices.Actions.OrderBy(Formatter.Action))
+      {
+        <MudSelectItem T="string" Value="action">@Formatter.Action(action)</MudSelectItem>
+      }
+    </MudSelect>
+    <MudSelect T="ulong?" Value="_filter.UserId" Label="@Texts["AuditLog.User"]" Variant="Variant.Outlined"
+               Clearable="true" ValueChanged="user => ChangeFilterAsync(_filter with { UserId = user })"
+               ToStringFunc="@(user => user is { } id ? _choices.Users.GetValueOrDefault(id, "") : "")">
+      @foreach (var user in _choices.Users.OrderBy(user => user.Value))
+      {
+        <MudSelectItem T="ulong?" Value="user.Key">@user.Value</MudSelectItem>
+      }
+    </MudSelect>
+  </div>
+
+  @if (_page.Entries.Count == 0)
+  {
+    <MudAlert Severity="Severity.Info">@Texts["AuditLog.Empty"]</MudAlert>
+  }
+  else
+  {
+    <MudSimpleTable Hover="true" Class="mb-4">
+      <thead>
+        <tr>
+          <th>@Texts["AuditLog.Time"]</th>
+          <th>@Texts["AuditLog.User"]</th>
+          <th>@Texts["AuditLog.Action"]</th>
+          <th>@Texts["AuditLog.Details"]</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var entry in _page.Entries)
+        {
+          <tr @key="entry.Id">
+            <td>@TimeZoneInfo.ConvertTime(entry.CreatedAt, _timeZone).ToString("g")</td>
+            <td>@entry.UserName</td>
+            <td>
+              @Formatter.Action(entry.Action)
+              <MudText Typo="Typo.caption" HtmlTag="div">
+                @Texts[entry.Source == ActorSource.Web ? "AuditLog.Web" : "AuditLog.Command"]
+              </MudText>
+            </td>
+            <td>
+              @foreach (var detail in Formatter.Details(entry, _reader ?? context.Actor))
+              {
+                <div>@detail</div>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </MudSimpleTable>
+    @if (_page.PageCount > 1)
+    {
+      <MudPagination Count="_page.PageCount" Selected="_number" SelectedChanged="GoToAsync" />
+    }
+    <MudText Typo="Typo.caption">@Texts["TimeZoneNote", TimeZones.ToIanaId(_timeZone) ?? _timeZone.Id]</MudText>
+  }
+</GuildPage>
+
+@code {
+  private AuditLogFilter _filter = new();
+  private AuditLogChoices _choices = new([], new Dictionary<ulong, string>());
+  private AuditLogPage _page = new([], 0);
+  private TimeZoneInfo _timeZone = TimeZoneInfo.Utc;
+  private int _number = 1;
+
+  // Decides which channel names are shown, so it must be as recent as the page.
+  private Actor? _reader;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private async Task LoadAsync(GuildAccess access)
+  {
+    _reader = access.Actor;
+    _timeZone = (await Settings.GetAsync(access.Guild.Id)).TimeZone;
+    _choices = (await Reader.GetChoicesAsync(access.Actor)).Value ?? _choices;
+    _page = (await Reader.GetPageAsync(access.Actor, _filter, _number)).Value ?? _page;
+  }
+
+  private Task ChangeFilterAsync(AuditLogFilter filter)
+  {
+    _filter = filter;
+    return GoToAsync(1);
+  }
+
+  private async Task GoToAsync(int number)
+  {
+    _number = number;
+    await Actions.RunAsync((ulong)GuildId, async actor =>
+    {
+      var page = await Reader.GetPageAsync(actor, _filter, number);
+      _page = page.Value ?? _page;
+      _reader = actor;
+      return page.Succeeded ? Result.Success : page.Error;
+    });
+  }
+}

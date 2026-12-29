@@ -1,0 +1,104 @@
+@* Adds a feed, or changes the channel and the roles of an existing one. *@
+@inject DashboardActions Actions
+@inject CurrentActor CurrentActor
+@inject FeedService Feeds
+@inject IGuildDirectory Guilds
+@inject IErrorLocalizer Errors
+@inject IStringLocalizer<Texts> Texts
+
+<MudDialog>
+  <DialogContent>
+    <div class="fields">
+      @if (Existing is null)
+      {
+        <MudTextField @bind-Value="_url" Label="@Texts["Url"]" Placeholder="https://" Variant="Variant.Outlined"
+                      Immediate="true" MaxLength="Fetching.FeedUrl.MaxLength" HelperText="@Texts["Url.Help"]"
+                      Disabled="_running" AutoFocus="true" />
+      }
+      <ChannelPicker GuildId="GuildId" Value="_channelId" ValueChanged="ChangeChannelAsync" />
+      <MentionRolePicker GuildId="GuildId" ChannelId="_channelId" @bind-Value="_roleIds"
+                         HelperText="@Texts["Roles.Help"]" Disabled="_running" />
+      @if (_lost.Count > 0)
+      {
+        <MudAlert Severity="Severity.Warning">
+          @Texts["Roles.Lost", string.Join(", ", _lost.Select(role => role.DisplayName))]
+        </MudAlert>
+      }
+      @if (_error is not null)
+      {
+        <MudAlert Severity="Severity.Error">@Errors.Localize(_error)</MudAlert>
+      }
+      @if (_running)
+      {
+        <MudProgressLinear Indeterminate="true" />
+      }
+    </div>
+  </DialogContent>
+  <DialogActions>
+    <MudButton OnClick="() => Dialog.Cancel()" Disabled="_running">@Texts["Cancel"]</MudButton>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync"
+               Disabled="@(_running || _channelId is null || (Existing is null && string.IsNullOrWhiteSpace(_url)))">
+      @Texts[Existing is null ? "Add" : "Save"]
+    </MudButton>
+  </DialogActions>
+</MudDialog>
+
+@code {
+  private string? _url;
+  private ulong? _channelId;
+  private IReadOnlyCollection<ulong> _roleIds = [];
+
+  /// <summary>Roles notified so far that cannot be chosen in the selected channel. The picker removes them.</summary>
+  private IReadOnlyList<MentionableRole> _lost = [];
+  private bool _running;
+  private Error? _error;
+
+  [CascadingParameter] private IMudDialogInstance Dialog { get; set; } = null!;
+
+  [Parameter, EditorRequired] public ulong GuildId { get; set; }
+
+  /// <summary>Null to add a new feed.</summary>
+  [Parameter] public SubscriptionInfo? Existing { get; set; }
+
+  protected override Task OnInitializedAsync()
+  {
+    _roleIds = [.. Existing?.Roles.Select(role => role.Id) ?? []];
+    return ChangeChannelAsync(Existing?.ChannelId);
+  }
+
+  private async Task ChangeChannelAsync(ulong? channelId)
+  {
+    // They may be allowed in the new channel.
+    _roleIds = [.. _roleIds.Union(_lost.Select(role => role.Id))];
+    _channelId = channelId;
+    _lost = [];
+    if (Existing is { Roles.Count: > 0 } && channelId is { } id && await CurrentActor.GetAsync(GuildId) is { } actor)
+    {
+      var allowed = Guilds.GetMentionableRoles(actor, id).Where(role => role.BotCanMention).Select(role => role.Id);
+      _lost = [.. Existing.Roles.ExceptBy(allowed, role => role.Id)];
+    }
+  }
+
+  private async Task SaveAsync()
+  {
+    if (_running || _channelId is not { } channelId)
+    {
+      return;
+    }
+
+    _running = true;
+    _error = null;
+    var saved = await Actions.RunAsync(
+      GuildId,
+      async actor => Existing is not null
+        ? await Feeds.EditAsync(actor, Existing.Id, channelId, _roleIds)
+        : (await Feeds.AddAsync(actor, channelId, _url, _roleIds)).Error is { } error ? error : Result.Success,
+      Texts[Existing is null ? "Added.Website" : "Saved"],
+      error => _error = error);
+    _running = false;
+    if (saved)
+    {
+      Dialog.Close(DialogResult.Ok(true));
+    }
+  }
+}

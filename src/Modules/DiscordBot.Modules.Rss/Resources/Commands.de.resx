@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="rss.description" xml:space="preserve">
+    <value>RSS-Feeds dieses Servers</value>
+  </data>
+  <data name="rss.add.description" xml:space="preserve">
+    <value>Veröffentlicht neue Einträge eines Feeds in einem Kanal</value>
+  </data>
+  <data name="rss.add.url.description" xml:space="preserve">
+    <value>Adresse des RSS- oder Atom-Feeds</value>
+  </data>
+  <data name="rss.add.channel.description" xml:space="preserve">
+    <value>Wo neue Einträge erscheinen sollen, sonst im aktuellen Kanal</value>
+  </data>
+  <data name="rss.add.roles.description" xml:space="preserve">
+    <value>Rollen, die benachrichtigt werden, zum Beispiel: @Mitglieder @Events</value>
+  </data>
+  <data name="rss.list.description" xml:space="preserve">
+    <value>Zeigt die Feeds dieses Servers</value>
+  </data>
+  <data name="rss.remove.description" xml:space="preserve">
+    <value>Entfernt einen Feed</value>
+  </data>
+  <data name="rss.remove.feed.description" xml:space="preserve">
+    <value>Wähle einen der vorgeschlagenen Feeds</value>
+  </data>
+</root>

@@ -1,0 +1,238 @@
+@page "/dashboard/{GuildId:long}/raffles/{RaffleId:long}"
+@inject DashboardActions Actions
+@inject IDialogService Dialogs
+@inject IErrorLocalizer Errors
+@inject IGuildSettings Settings
+@inject RaffleService Raffles
+@inject IStringLocalizer<Texts> Texts
+
+<GuildModulePage GuildId="(ulong)GuildId" ModuleId="@RafflesModule.Id" Title="@(_raffle?.Info.Name ?? Texts["Module.Name"])"
+                 Load="LoadAsync">
+  <MudButton Class="mb-4" StartIcon="@Icons.Material.Filled.ArrowBack" Href="@($"/dashboard/{GuildId}/raffles")">
+    @Texts["Back"]
+  </MudButton>
+  @if (_raffle is null)
+  {
+    <MudAlert Severity="Severity.Info">@Errors.Localize(new Error(RaffleErrors.NotFound))</MudAlert>
+  }
+  else
+  {
+    var raffle = _raffle.Info;
+    <div class="with-preview">
+      <div class="fields">
+        <MudPaper Class="pa-4">
+          <dl class="facts">
+            <dt>@Texts["Status"]</dt>
+            <dd><RaffleStatusChip Status="raffle.Status" /></dd>
+            <dt>@Texts["Channel"]</dt>
+            <dd>
+              @if (raffle.Url is null)
+              {
+                @($"#{raffle.ChannelName}")
+              }
+              else
+              {
+                <MudLink Href="@raffle.Url" Target="_blank" rel="noopener">#@raffle.ChannelName</MudLink>
+              }
+            </dd>
+            <dt>@Texts["Created.At"]</dt>
+            <dd>@Format(_raffle.CreatedAt)</dd>
+            <dt>@Texts["End"]</dt>
+            <dd>@Format(raffle.EndsAt)</dd>
+            <dt>@Texts["Winners"]</dt>
+            <dd>@raffle.WinnerCount</dd>
+            <dt>@Texts["Entries"]</dt>
+            <dd>@raffle.Entries</dd>
+          </dl>
+          <MudText Typo="Typo.caption">@Texts["TimeZone", _timeZone.Id]</MudText>
+          @if (raffle.Status is RaffleStatus.Active or RaffleStatus.Drawn)
+          {
+            <div class="mt-4">
+              @if (raffle.Status == RaffleStatus.Active)
+              {
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_running"
+                           OnClick="@(() => ConfirmAsync("End", "End.Confirm", "Ended", Raffles.EndAsync))">
+                  @Texts["End.Now"]
+                </MudButton>
+                <MudButton Color="Color.Error" Disabled="_running"
+                           OnClick="@(() => ConfirmAsync("Cancel", "Cancel.Confirm", "Cancelled", Raffles.CancelAsync))">
+                  @Texts["Cancel.Raffle"]
+                </MudButton>
+              }
+              else
+              {
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_running"
+                           OnClick="@(() => RunAsync(Raffles.EndAsync, "Announced"))">
+                  @Texts["Announce"]
+                </MudButton>
+              }
+            </div>
+          }
+        </MudPaper>
+        @if (_raffle.Error is not null)
+        {
+          <MudAlert Severity="Severity.Warning">
+            @Texts[raffle.Status == RaffleStatus.Drawn ? "NotAnnounced.Retry" : "NotAnnounced"]
+            @Errors.Localize(_raffle.Error)
+          </MudAlert>
+        }
+        @if (raffle.Status is RaffleStatus.Drawn or RaffleStatus.Completed)
+        {
+          <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-2">@Texts["Post.Drawn"]</MudText>
+            @if (_raffle.Winners.Count == 0)
+            {
+              <MudText Typo="Typo.body2">@Texts["Post.NoWinners"]</MudText>
+            }
+            else
+            {
+              <ul class="winners">
+                @foreach (var winner in _raffle.Winners)
+                {
+                  <li @key="winner.UserId">
+                    @if (winner.ReplacedAt is not null)
+                    {
+                      <span><s>@winner.Name</s> @Texts["Replaced"]</span>
+                    }
+                    else
+                    {
+                      <span>@winner.Name</span>
+                      @if (raffle.Status == RaffleStatus.Completed)
+                      {
+                        <MudButton Size="Size.Small" StartIcon="@Icons.Material.Filled.Refresh" Disabled="_running"
+                                   OnClick="() => RerollAsync(winner)">
+                          @Texts["Reroll"]
+                        </MudButton>
+                      }
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </MudPaper>
+        }
+        <MudPaper Class="pa-4">
+          <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-2">@Texts["Participants"]</MudText>
+          @if (_participants.Participants.Count == 0)
+          {
+            <MudText Typo="Typo.body2">@Texts["Participants.Empty"]</MudText>
+          }
+          else
+          {
+            <MudSimpleTable Dense="true" Elevation="0" Class="stacked-table participants">
+              <thead>
+                <tr>
+                  <th>@Texts["Name"]</th>
+                  <th>@Texts["UserId"]</th>
+                  <th>@Texts["Entered.At"]</th>
+                </tr>
+              </thead>
+              <tbody>
+                @foreach (var participant in _participants.Participants)
+                {
+                  <tr @key="participant.UserId">
+                    <td class="feed-name">@(participant.Name ?? Texts["Name.Unknown"])</td>
+                    <td>@participant.UserId</td>
+                    <td>@Format(participant.EnteredAt)</td>
+                  </tr>
+                }
+              </tbody>
+            </MudSimpleTable>
+            @if (_participants.PageCount > 1)
+            {
+              <MudPagination Class="mt-4" Count="_participants.PageCount" Selected="_page"
+                             SelectedChanged="GoToAsync" />
+            }
+          }
+        </MudPaper>
+      </div>
+      <EmbedPreview Title="@raffle.Name" Description="@_raffle.Description"
+                    ImageUrl="@(_raffle.ImageUrl is null ? null : ImageUrls.WithTimestamp(_raffle.ImageUrl, _raffle.CreatedAt))" />
+    </div>
+  }
+</GuildModulePage>
+
+@code {
+  private RaffleDetails? _raffle;
+  private ParticipantList _participants = new([], 1);
+  private int _page = 1;
+  private TimeZoneInfo _timeZone = TimeZoneInfo.Utc;
+  private bool _running;
+
+  [Parameter] public long GuildId { get; set; }
+  [Parameter] public long RaffleId { get; set; }
+
+  private async Task LoadAsync(Actor actor)
+  {
+    _timeZone = (await Settings.GetAsync(actor.GuildId)).TimeZone;
+    await RefreshAsync(actor);
+    // The title is outside of the content, which is all that the surrounding component renders again.
+    StateHasChanged();
+  }
+
+  private async Task ConfirmAsync(
+    string action, string question, string success, Func<Actor, long, CancellationToken, Task<Result>> run)
+  {
+    if (await Dialogs.ShowMessageBoxAsync(
+          Texts[$"{action}.Title"], Texts[question], Texts[$"{action}.Yes"], cancelText: Texts["Back"]) == true)
+    {
+      await RunAsync(run, success);
+    }
+  }
+
+  private async Task RerollAsync(WinnerInfo winner)
+  {
+    if (await Dialogs.ShowMessageBoxAsync(
+          Texts["Reroll"], Texts["Reroll.Confirm", winner.Name], Texts["Reroll"], cancelText: Texts["Back"]) == true)
+    {
+      await RunAsync(
+        async (actor, id, cancellationToken) =>
+          (await Raffles.RerollAsync(actor, id, winner.UserId, cancellationToken)).Error is { } error ? error : Result.Success,
+        "Rerolled.Website");
+    }
+  }
+
+  private async Task RunAsync(Func<Actor, long, CancellationToken, Task<Result>> run, string success)
+  {
+    if (_running)
+    {
+      return;
+    }
+
+    _running = true;
+    await Actions.RunAsync((ulong)GuildId, actor => run(actor, RaffleId, CancellationToken.None), Texts[success]);
+    // Also after an error, because someone else may have changed the raffle or only the announcement has failed.
+    await Actions.RunAsync((ulong)GuildId, RefreshAsync);
+    _running = false;
+  }
+
+  /// <summary>Also updates the details, so that the number of entries matches the list.</summary>
+  private async Task GoToAsync(int page)
+  {
+    _page = page;
+    await Actions.RunAsync((ulong)GuildId, RefreshAsync);
+  }
+
+  private async Task<Result> RefreshAsync(Actor actor)
+  {
+    var found = await Raffles.GetDetailsAsync(actor, RaffleId);
+    _raffle = found.Value;
+    if (!found.Succeeded)
+    {
+      return found.Error;
+    }
+
+    var participants = await Raffles.GetParticipantsAsync(actor, RaffleId, _page);
+    if (!participants.Succeeded)
+    {
+      return participants.Error;
+    }
+
+    _participants = participants.Value;
+    // Someone may have left the raffle in the meantime.
+    _page = Math.Min(_page, _participants.PageCount);
+    return Result.Success;
+  }
+
+  private string Format(DateTimeOffset time) => TimeZoneInfo.ConvertTime(time, _timeZone).ToString("g");
+}

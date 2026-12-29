@@ -1,0 +1,56 @@
+@page "/dashboard/{GuildId:long}/permissions"
+@inject DashboardActions Actions
+@inject ModuleTexts ModuleTexts
+@inject RoleGrantService Grants
+@inject IStringLocalizer<WebTexts> Texts
+
+<GuildPage GuildId="GuildId" Title="@Texts["Permissions"]" AdminOnly="true" Load="LoadAsync">
+  <MudText Class="mb-6">
+    @Texts["Permissions.Intro"] <MudLink Href="/docs/permissions" Target="_blank">@Texts["LearnMore"]</MudLink>
+  </MudText>
+  @foreach (var module in context.Modules)
+  {
+    <MudPaper Class="pa-4 mb-4" @key="module.Id">
+      <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@ModuleTexts.Name(module)</MudText>
+      <div class="form-row">
+        <RolePicker GuildId="(ulong)GuildId" Value="_roles[module.Id]" Disabled="_saving"
+                    ValueChanged="roles => _roles[module.Id] = roles" />
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => SaveAsync(module.Id)"
+                   Disabled="@(_saving || _saved[module.Id].SetEquals(_roles[module.Id]))">
+          @Texts["Save"]
+        </MudButton>
+      </div>
+    </MudPaper>
+  }
+</GuildPage>
+
+@code {
+  private readonly Dictionary<string, HashSet<ulong>> _saved = [];
+  private readonly Dictionary<string, IReadOnlyCollection<ulong>> _roles = [];
+  private bool _saving;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private async Task LoadAsync(GuildAccess access)
+  {
+    foreach (var module in access.Modules)
+    {
+      var roles = (await Grants.GetAsync(access.Actor, module.Id)).Value ?? [];
+      _saved[module.Id] = roles;
+      _roles[module.Id] = roles;
+    }
+  }
+
+  private async Task SaveAsync(string moduleId)
+  {
+    _saving = true;
+    var roles = _roles[moduleId].ToHashSet();
+    if (await Actions.RunAsync(
+        (ulong)GuildId, actor => Grants.SetAsync(actor, moduleId, roles), Texts["Saved"]))
+    {
+      _saved[moduleId] = roles;
+    }
+
+    _saving = false;
+  }
+}

@@ -1,0 +1,28 @@
+@inject ModuleRegistry Registry
+@inject ModuleTexts ModuleTexts
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Title</PageTitle>
+
+<div class="docs">
+  <nav class="docs-navigation" aria-label="@Texts["Documentation"]">
+    <NavLink href="/docs" Match="NavLinkMatch.All">@Texts["Overview"]</NavLink>
+    @foreach (var topic in Documentation.Topics)
+    {
+      <NavLink href="@($"/docs/{topic}")">@Texts[$"Docs.{topic}"]</NavLink>
+    }
+    @foreach (var module in Registry.All.Where(module => module.Availability.IsAvailable))
+    {
+      <NavLink href="@($"/docs/modules/{module.Id}")">@ModuleTexts.Name(module)</NavLink>
+    }
+  </nav>
+  <article class="text-content">
+    <h1>@Title</h1>
+    @ChildContent
+  </article>
+</div>
+
+@code {
+  [Parameter, EditorRequired] public string Title { get; set; } = "";
+  [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = null!;
+}

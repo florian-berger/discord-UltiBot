@@ -1,0 +1,24 @@
+@page "/docs/{Topic}"
+@inject MarkdownRenderer Markdown
+@inject NavigationManager Navigation
+@inject IStringLocalizer<WebTexts> Texts
+
+@if (_text is not null)
+{
+  <DocsFrame Title="@Texts[$"Docs.{Topic}"]">@Markdown.Render(_text)</DocsFrame>
+}
+
+@code {
+  private string? _text;
+
+  [Parameter] public string Topic { get; set; } = "";
+
+  protected override void OnParametersSet()
+  {
+    _text = Documentation.FindTopic(Topic);
+    if (_text is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}

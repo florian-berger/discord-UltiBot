@@ -1,0 +1,102 @@
+@page "/dashboard/{GuildId:long}"
+@inject DashboardActions Actions
+@inject DashboardState State
+@inject IDialogService Dialogs
+@inject ModuleActivityService Activities
+@inject IModuleStateService Modules
+@inject ModuleTexts ModuleTexts
+@inject IStringLocalizer<WebTexts> Texts
+
+<GuildPage @ref="_page" GuildId="GuildId" Title="@Texts["Overview"]">
+  @if (context.Modules.Count == 0)
+  {
+    <MudAlert Severity="Severity.Info">@Texts["Modules.None"]</MudAlert>
+  }
+  <div class="cards">
+    @foreach (var module in context.Modules)
+    {
+      var enabled = context.EnabledModuleIds.Contains(module.Id);
+      <MudCard @key="module.Id" Class="@(module.Availability.IsAvailable ? null : "unavailable")">
+        <MudCardHeader>
+          <CardHeaderAvatar><MudIcon Icon="@module.Module.Descriptor.Icon" Color="Color.Primary" /></CardHeaderAvatar>
+          <CardHeaderContent>
+            <MudText Typo="Typo.h6" HtmlTag="h2">@ModuleTexts.Name(module)</MudText>
+            <MudText Typo="Typo.caption">@Texts[enabled ? "Module.On" : "Module.Off"]</MudText>
+          </CardHeaderContent>
+          <CardHeaderActions>
+            @if (context.IsAdmin)
+            {
+              <MudSwitch T="bool" @key="_resets" Value="enabled" Color="Color.Primary"
+                         ValueChanged="on => SwitchAsync(module, on)"
+                         Disabled="@(_switching || (!module.Availability.IsAvailable && !enabled))"
+                         aria-label="@ModuleTexts.Name(module)" />
+            }
+          </CardHeaderActions>
+        </MudCardHeader>
+        <MudCardContent>
+          <MudText>@ModuleTexts.Description(module)</MudText>
+          @if (!module.Availability.IsAvailable)
+          {
+            <MudText Typo="Typo.body2" Class="mt-2"><em>@ModuleTexts.UnavailableReason(module)</em></MudText>
+          }
+        </MudCardContent>
+        @if (enabled)
+        {
+          <MudCardActions>
+            <MudButton Href="@($"/dashboard/{GuildId}/{module.Id}")" Color="Color.Primary">@Texts["Open"]</MudButton>
+          </MudCardActions>
+        }
+      </MudCard>
+    }
+  </div>
+</GuildPage>
+
+@code {
+  private GuildPage _page = null!;
+  private bool _switching;
+
+  // The switch has already moved when it is clicked. A new key shows the real state again.
+  private int _resets;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private async Task SwitchAsync(RegisteredModule module, bool enabled)
+  {
+    _switching = true;
+    if (!enabled && !await ConfirmTurningOffAsync(module))
+    {
+      _switching = false;
+      _resets++;
+      return;
+    }
+
+    var succeeded = await Actions.RunAsync(
+      (ulong)GuildId,
+      actor => Modules.SetEnabledAsync(actor, module.Id, enabled),
+      Texts[enabled ? "Module.TurnedOn" : "Module.TurnedOff", ModuleTexts.Name(module)]);
+    _switching = false;
+    if (succeeded)
+    {
+      await _page.ReloadAsync();
+      State.NotifyChanged();
+    }
+    else
+    {
+      _resets++;
+    }
+  }
+
+  /// <summary>Only asks if something would stop.</summary>
+  private async Task<bool> ConfirmTurningOffAsync(RegisteredModule module)
+  {
+    string? activity = null;
+    return await Actions.RunAsync((ulong)GuildId, async actor =>
+      {
+        activity = (await Activities.GetAsync(actor)).GetValueOrDefault(module.Id);
+        return Result.Success;
+      })
+      && (activity is null || await Dialogs.ShowMessageBoxAsync(
+        Texts["Module.TurnOff.Title", ModuleTexts.Name(module)], Texts["Module.TurnOff.Activity", activity],
+        Texts["Module.TurnOff"], cancelText: Texts["Cancel"]) == true);
+  }
+}

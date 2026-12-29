@@ -1,0 +1,16 @@
+@inject IStringLocalizer<Texts> Texts
+
+<MudChip T="string" Size="Size.Small" Variant="Variant.Text" Color="_color">@Texts[$"Status.{Status}"]</MudChip>
+
+@code {
+  private Color _color => Status switch
+  {
+    RaffleStatus.Active => Color.Success,
+    RaffleStatus.Completed => Color.Info,
+    RaffleStatus.Drawn => Color.Warning,
+    RaffleStatus.Cancelled => Color.Error,
+    _ => Color.Default,
+  };
+
+  [Parameter, EditorRequired] public RaffleStatus Status { get; set; }
+}

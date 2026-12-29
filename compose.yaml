@@ -1,0 +1,64 @@
+name: discord-bot
+
+services:
+  app:
+    image: ghcr.io/florian-berger/discord-ultibot:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    environment:
+      ConnectionStrings__Default: "Host=db;Database=${POSTGRES_DB:-discordbot};Username=${POSTGRES_USER:-discordbot};Password=${POSTGRES_PASSWORD:?set in .env}"
+      Discord__Token: ${DISCORD_TOKEN:?set in .env}
+      Discord__ClientId: ${DISCORD_CLIENT_ID:?set in .env}
+      Discord__ClientSecret: ${DISCORD_CLIENT_SECRET:?set in .env}
+      Bot__EncryptionKey: ${ENCRYPTION_KEY:?set in .env}
+      Bot__PublicBaseUrl: ${PUBLIC_BASE_URL:-http://localhost:8080}
+      Bot__AllowNewGuilds: ${ALLOW_NEW_GUILDS:-true}
+      Bot__DefaultTimeZone: ${DEFAULT_TIME_ZONE:-UTC}
+      Bot__DefaultLanguage: ${DEFAULT_LANGUAGE:-en}
+      Bot__SourceCodeUrl: ${SOURCE_CODE_URL:-https://github.com/florian-berger/discord-UltiBot}
+      Bot__SuperUserIds: ${SUPER_USER_IDS:-}
+      Bot__StatusText: ${BOT_STATUS_TEXT:-}
+      Bot__StatusActivity: ${BOT_STATUS_ACTIVITY:-Custom}
+      Bot__AuditLogRetentionDays: ${AUDIT_LOG_RETENTION_DAYS:-180}
+      Twitch__ClientId: ${TWITCH_CLIENT_ID:-}
+      Twitch__ClientSecret: ${TWITCH_CLIENT_SECRET:-}
+      Twitch__MaxStreamersPerGuild: ${TWITCH_MAX_STREAMERS_PER_GUILD:-50}
+      Rss__PollIntervalMinutes: ${RSS_POLL_INTERVAL_MINUTES:-10}
+      Rss__MaxFeedsPerGuild: ${RSS_MAX_FEEDS_PER_GUILD:-50}
+      Rss__AllowPrivateNetworks: ${RSS_ALLOW_PRIVATE_NETWORKS:-false}
+      Raffles__MaxActivePerGuild: ${RAFFLES_MAX_ACTIVE_PER_GUILD:-25}
+      Raffles__RetentionDays: ${RAFFLES_RETENTION_DAYS:-90}
+      Announcements__RetentionDays: ${ANNOUNCEMENTS_RETENTION_DAYS:-365}
+      Serilog__MinimumLevel__Default: ${LOG_LEVEL:-Information}
+    volumes:
+      # Legal notice and privacy policy
+      - ./legal:/app/legal:ro
+    healthcheck:
+      test: ["CMD", "dotnet", "DiscordBot.Host.dll", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-discordbot}
+      POSTGRES_USER: ${POSTGRES_USER:-discordbot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      # Since PostgreSQL 18, the volume belongs here and not in /var/lib/postgresql/data.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db-data:

@@ -1,0 +1,95 @@
+@page "/dashboard/{GuildId:long}/raffles"
+@inject DashboardActions Actions
+@inject IGuildSettings Settings
+@inject IOptions<RafflesOptions> Options
+@inject RaffleService Raffles
+@inject IStringLocalizer<Texts> Texts
+
+<GuildModulePage GuildId="(ulong)GuildId" ModuleId="@RafflesModule.Id" Title="@Texts["Module.Name"]" Load="LoadAsync">
+  <div class="list-header">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
+               Href="@($"/dashboard/{GuildId}/raffles/new")">
+      @Texts["Create"]
+    </MudButton>
+  </div>
+  <MudTabs Rounded="true" TabPanelsClass="pt-4">
+    <MudTabPanel Text="@Texts["Active"]">
+      @if (_active.Raffles.Count == 0)
+      {
+        <MudAlert Severity="Severity.Info">@Texts["Active.Empty"]</MudAlert>
+      }
+      else
+      {
+        @Table(_active)
+      }
+    </MudTabPanel>
+    <MudTabPanel Text="@Texts["Finished"]">
+      <MudText Typo="Typo.body2" Class="mb-4">@Texts["Finished.Note", Options.Value.RetentionDays]</MudText>
+      @if (_finished.Raffles.Count == 0)
+      {
+        <MudAlert Severity="Severity.Info">@Texts["Finished.Empty"]</MudAlert>
+      }
+      else
+      {
+        @Table(_finished)
+        @if (_finished.PageCount > 1)
+        {
+          <MudPagination Class="mt-4" Count="_finished.PageCount" Selected="_page" SelectedChanged="GoToAsync" />
+        }
+      }
+    </MudTabPanel>
+  </MudTabs>
+  <MudText Typo="Typo.caption" HtmlTag="p" Class="mt-4">@Texts["TimeZone", _timeZone.Id]</MudText>
+</GuildModulePage>
+
+@code {
+  private RaffleList _active = new([], 1);
+  private RaffleList _finished = new([], 1);
+  private TimeZoneInfo _timeZone = TimeZoneInfo.Utc;
+  private int _page = 1;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private RenderFragment Table(RaffleList list) =>
+    @<MudSimpleTable Hover="true" Class="stacked-table">
+      <thead>
+        <tr>
+          <th>@Texts["Name"]</th>
+          <th>@Texts["Channel"]</th>
+          <th>@Texts["End"]</th>
+          <th>@Texts["Entries"]</th>
+          <th>@Texts["Status"]</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var raffle in list.Raffles)
+        {
+          <tr @key="raffle.Id">
+            <td class="feed-name"><MudLink Href="@($"/dashboard/{GuildId}/raffles/{raffle.Id}")">@raffle.Name</MudLink></td>
+            <td>#@raffle.ChannelName</td>
+            <td>@TimeZoneInfo.ConvertTime(raffle.EndsAt, _timeZone).ToString("g")</td>
+            <td>@Texts["Entries.Count", raffle.Entries]</td>
+            <td><RaffleStatusChip Status="raffle.Status" /></td>
+          </tr>
+        }
+      </tbody>
+    </MudSimpleTable>;
+
+  private async Task LoadAsync(Actor actor)
+  {
+    _timeZone = (await Settings.GetAsync(actor.GuildId)).TimeZone;
+    _active = (await Raffles.GetListAsync(actor, finished: false)).Value ?? _active;
+    _finished = (await Raffles.GetListAsync(actor, finished: true)).Value ?? _finished;
+  }
+
+  private async Task GoToAsync(int page)
+  {
+    _page = page;
+    await Actions.RunAsync((ulong)GuildId, async actor =>
+    {
+      var found = await Raffles.GetListAsync(actor, finished: true, page);
+      _finished = found.Value ?? _finished;
+      return found.Succeeded ? Result.Success : found.Error;
+    });
+  }
+}

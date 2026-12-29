@@ -1,0 +1,79 @@
+@* Frame for all pages of a module. Shows the content only to users who may use the module. *@
+@inject IModuleAuthorizer Authorizer
+@inject CurrentActor CurrentActor
+@inject NavigationManager Navigation
+@inject IStringLocalizer<SharedTexts> Texts
+
+<PageTitle>@Title</PageTitle>
+
+@if (_error is { } error)
+{
+  <MudAlert Severity="Severity.Info">
+    @Texts[error.Code == ErrorCodes.ModuleDisabled ? "Module.Disabled" : "Module.Unavailable"]
+  </MudAlert>
+}
+else if (_actor is null)
+{
+  <MudProgressLinear Indeterminate="true" />
+}
+else
+{
+  <div class="page-header">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@Title</MudText>
+    <MudLink Href="@($"/docs/modules/{ModuleId}")" Target="_blank">@Texts["Documentation"]</MudLink>
+  </div>
+  @ChildContent(_actor)
+}
+
+@code {
+  private Actor? _actor;
+  private Error? _error;
+  private ulong? _loadedGuildId;
+
+  [Parameter, EditorRequired] public ulong GuildId { get; set; }
+  [Parameter, EditorRequired] public string ModuleId { get; set; } = "";
+  [Parameter, EditorRequired] public string Title { get; set; } = "";
+
+  /// <summary>Called before the content is shown, for loading what the page needs.</summary>
+  [Parameter] public Func<Actor, Task>? Load { get; set; }
+
+  /// <summary>Only for showing the page. Actions need a fresh actor, see <see cref="DashboardActions"/>.</summary>
+  [Parameter, EditorRequired] public RenderFragment<Actor> ChildContent { get; set; } = null!;
+
+  protected override async Task OnParametersSetAsync()
+  {
+    if (_loadedGuildId == GuildId)
+    {
+      return;
+    }
+
+    _loadedGuildId = GuildId;
+    _actor = null;
+    _error = null;
+    if (await CurrentActor.GetAsync(GuildId) is not { } actor)
+    {
+      Navigation.NotFound();
+      return;
+    }
+
+    var authorization = await Authorizer.AuthorizeModuleAsync(actor, ModuleId);
+    if (authorization.Succeeded)
+    {
+      if (Load is not null)
+      {
+        await Load(actor);
+      }
+
+      _actor = actor;
+    }
+    else if (authorization.Error.Code is ErrorCodes.ModuleDisabled or ErrorCodes.ModuleUnavailable)
+    {
+      _error = authorization.Error;
+    }
+    else
+    {
+      // Looks the same as a server that does not exist.
+      Navigation.NotFound();
+    }
+  }
+}

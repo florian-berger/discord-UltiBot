@@ -1,0 +1,56 @@
+@* Selects the roles to notify. Only offers roles the user may mention in the channel. *@
+@inject IGuildDirectory Guilds
+@inject CurrentActor CurrentActor
+@inject IStringLocalizer<SharedTexts> Texts
+
+<MudSelect T="ulong" MultiSelection="true" SelectedValues="Value" SelectedValuesChanged="ChangeAsync"
+           Label="@(Label ?? Texts["Mentions"])" Variant="Variant.Outlined" Clearable="true"
+           Disabled="@(Disabled || _roles.Count == 0)"
+           MultiSelectionTextFunc="@(_ => string.Join(", ", _roles.Where(role => Value.Contains(role.Id)).Select(role => role.DisplayName)))"
+           HelperText="@(ChannelId is null ? Texts["Mentions.NoChannel"] : _roles.Count == 0 ? Texts["Mentions.None"] : HelperText)">
+  @foreach (var role in _roles)
+  {
+    <MudSelectItem T="ulong" @key="role.Id" Value="role.Id" Disabled="!role.BotCanMention">
+      <span class="role-color" style="@(role.Color == 0 ? null : $"background-color:#{role.Color:x6}")"></span>@role.DisplayName
+      @if (!role.BotCanMention)
+      {
+        <MudText Typo="Typo.caption" Inline="true">(@Texts["Mentions.BotCannot"])</MudText>
+      }
+    </MudSelectItem>
+  }
+</MudSelect>
+
+@code {
+  private IReadOnlyList<MentionableRole> _roles = [];
+
+  [Parameter, EditorRequired] public ulong GuildId { get; set; }
+
+  /// <summary>Which roles can be mentioned depends on the channel.</summary>
+  [Parameter, EditorRequired] public ulong? ChannelId { get; set; }
+  [Parameter, EditorRequired] public IReadOnlyCollection<ulong> Value { get; set; } = [];
+  [Parameter] public EventCallback<IReadOnlyCollection<ulong>> ValueChanged { get; set; }
+  [Parameter] public string? Label { get; set; }
+  [Parameter] public string? HelperText { get; set; }
+  [Parameter] public bool Disabled { get; set; }
+
+  protected override async Task OnParametersSetAsync()
+  {
+    _roles = ChannelId is { } channelId && await CurrentActor.GetAsync(GuildId) is { } actor
+      ? Guilds.GetMentionableRoles(actor, channelId)
+      : [];
+
+    if (ChannelId is null)
+    {
+      return;
+    }
+
+    // After choosing another channel, some roles may no longer be allowed.
+    var allowed = Value.Where(id => _roles.Any(role => role.Id == id && role.BotCanMention)).ToList();
+    if (allowed.Count != Value.Count)
+    {
+      await ValueChanged.InvokeAsync(allowed);
+    }
+  }
+
+  private Task ChangeAsync(IEnumerable<ulong>? selected) => ValueChanged.InvokeAsync([.. selected ?? []]);
+}

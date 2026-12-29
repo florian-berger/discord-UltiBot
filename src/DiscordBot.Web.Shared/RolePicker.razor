@@ -1,0 +1,39 @@
+@* Selects several roles. Roles that were deleted in Discord stay visible until they are removed from the selection. *@
+@inject IGuildDirectory Guilds
+@inject IStringLocalizer<SharedTexts> Texts
+
+<MudSelect T="ulong" MultiSelection="true" SelectedValues="Value" SelectedValuesChanged="ChangeAsync"
+           Label="@(Label ?? Texts["Roles"])" Variant="Variant.Outlined" Disabled="Disabled"
+           MultiSelectionTextFunc="@(_ => string.Join(", ", Value.Select(GetName)))"
+           HelperText="@(_roles.Count == 0 ? Texts["Roles.None"].Value : null)">
+  @foreach (var role in _roles)
+  {
+    <MudSelectItem T="ulong" @key="role.Id" Value="role.Id">
+      <span class="role-color" style="@GetColor(role)"></span>@role.Name
+    </MudSelectItem>
+  }
+  @foreach (var id in Value.Where(id => _roles.All(role => role.Id != id)))
+  {
+    <MudSelectItem T="ulong" @key="id" Value="id"><em>@GetName(id)</em></MudSelectItem>
+  }
+</MudSelect>
+
+@code {
+  private IReadOnlyList<RoleInfo> _roles = [];
+
+  [Parameter, EditorRequired] public ulong GuildId { get; set; }
+  [Parameter, EditorRequired] public IReadOnlyCollection<ulong> Value { get; set; } = [];
+  [Parameter] public EventCallback<IReadOnlyCollection<ulong>> ValueChanged { get; set; }
+  [Parameter] public string? Label { get; set; }
+  [Parameter] public bool Disabled { get; set; }
+
+  protected override void OnParametersSet() => _roles = Guilds.GetRoles(GuildId);
+
+  private Task ChangeAsync(IEnumerable<ulong>? selected) => ValueChanged.InvokeAsync([.. selected ?? []]);
+
+  private string GetName(ulong id) =>
+    _roles.FirstOrDefault(role => role.Id == id)?.Name ?? Texts["Role.Deleted"].Value;
+
+  private static string? GetColor(RoleInfo role) =>
+    role.Color == 0 ? null : $"background-color:#{role.Color:x6}";
+}

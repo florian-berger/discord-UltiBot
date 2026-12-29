@@ -1,0 +1,85 @@
+@page "/dashboard"
+@inject IErrorLocalizer Errors
+@inject IOptions<BotOptions> Options
+@inject NavigationManager Navigation
+@inject ServerListService Servers
+@inject IStringLocalizer<WebTexts> Texts
+
+<PageTitle>@Texts["Servers"]</PageTitle>
+
+<div class="page-header">
+  <MudText Typo="Typo.h4" HtmlTag="h1">@Texts["Servers"]</MudText>
+  <MudButton StartIcon="@Icons.Material.Filled.Refresh" OnClick="() => LoadAsync(true)" Disabled="_loading">
+    @Texts["Refresh"]
+  </MudButton>
+</div>
+
+@if (_loading)
+{
+  <MudProgressLinear Indeterminate="true" />
+}
+else if (_error is not null)
+{
+  <MudAlert Severity="Severity.Error">@Errors.Localize(_error)</MudAlert>
+}
+else if (_list is not null)
+{
+  @if (_list.Manage.Count == 0 && _list.CanAdd.Count == 0)
+  {
+    <MudAlert Severity="Severity.Info">@Texts["Servers.None"]</MudAlert>
+  }
+  @if (_list.Manage.Count > 0)
+  {
+    <MudText Typo="Typo.h6" HtmlTag="h2" GutterBottom="true">@Texts["Servers.Manage"]</MudText>
+    <div class="cards mb-8">
+      @foreach (var server in _list.Manage)
+      {
+        <a class="card server-card" href="@($"/dashboard/{server.Id}")" @key="server.Id">
+          <ServerIcon Name="@server.Name" Url="@server.IconUrl" /><span>@server.Name</span>
+        </a>
+      }
+    </div>
+  }
+  <div id="add">
+    @if (!Options.Value.AllowNewGuilds)
+    {
+      <MudText Color="Color.Secondary">@Texts["Servers.AddNotAllowed"]</MudText>
+    }
+    else if (_list.CanAdd.Count > 0)
+    {
+      <MudText Typo="Typo.h6" HtmlTag="h2" GutterBottom="true">@Texts["Servers.Add"]</MudText>
+      <div class="cards">
+        @foreach (var server in _list.CanAdd)
+        {
+          <a class="card server-card" href="@($"/install/{server.Id}")" @key="server.Id">
+            <ServerIcon Name="@server.Name" Url="@server.IconUrl" /><span>@server.Name</span>
+            <MudIcon Icon="@Icons.Material.Filled.Add" />
+          </a>
+        }
+      </div>
+    }
+  </div>
+}
+
+@code {
+  private ServerList? _list;
+  private Error? _error;
+  private bool _loading = true;
+
+  [CascadingParameter] private Task<AuthenticationState> Authentication { get; set; } = null!;
+
+  protected override Task OnInitializedAsync() => LoadAsync(false);
+
+  private async Task LoadAsync(bool refresh)
+  {
+    _loading = true;
+    var result = await Servers.GetAsync((await Authentication).User, refresh);
+    _loading = false;
+    _list = result.Value;
+    _error = result.Error;
+    if (_error?.Code == ErrorCodes.SessionEnded)
+    {
+      Navigation.NavigateTo(AuthenticationSetup.LoginPath, forceLoad: true);
+    }
+  }
+}

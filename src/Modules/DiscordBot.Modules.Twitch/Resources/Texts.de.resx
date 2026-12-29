@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Module.Name" xml:space="preserve">
+    <value>Twitch</value>
+  </data>
+  <data name="Module.Description" xml:space="preserve">
+    <value>Veröffentlicht eine Benachrichtigung in deinen Kanälen, wenn ein Streamer live geht.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Nicht verfügbar, weil der Betreiber des Bots keinen Zugang zu Twitch eingerichtet hat.</value>
+  </data>
+  <data name="Activity.One" xml:space="preserve">
+    <value>1 Streamer</value>
+  </data>
+  <data name="Activity.Many" xml:space="preserve">
+    <value>{0} Streamer</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Streamer werden etwa jede Minute geprüft. Wenn du einen Streamer hinzufügst, der bereits live ist, erscheint erst der nächste Stream.</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>{0} von {1} Streamern</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>Es gibt noch keine Streamer.</value>
+  </data>
+  <data name="Streamer" xml:space="preserve">
+    <value>Streamer</value>
+  </data>
+  <data name="Streamer.Help" xml:space="preserve">
+    <value>Name oder Adresse des Twitch-Kanals</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Channel.Hidden" xml:space="preserve">
+    <value>Verborgener Kanal</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status.Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Status.Paused" xml:space="preserve">
+    <value>Pausiert</value>
+  </data>
+  <data name="Status.Error" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Status.Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Streamer hinzufügen</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pausieren</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Streamer bearbeiten</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Eigener Text</value>
+  </data>
+  <data name="Message.Help" xml:space="preserve">
+    <value>Optional. Ersetzt den Standardtext über dem Stream.</value>
+  </data>
+  <data name="Roles.Help" xml:space="preserve">
+    <value>Optional. Diese Rollen werden über jeden Stream benachrichtigt.</value>
+  </data>
+  <data name="Roles.Lost" xml:space="preserve">
+    <value>Nach dem Speichern wird nicht mehr benachrichtigt: {0}. Du oder der Bot könnt diese Rollen in diesem Kanal nicht erwähnen.</value>
+  </data>
+  <data name="Notifies" xml:space="preserve">
+    <value>Benachrichtigt {0}</value>
+  </data>
+  <data name="Notifies.BotCannot" xml:space="preserve">
+    <value>Der Bot kann {0} zurzeit nicht benachrichtigen. Erlaube allen, die Rolle zu erwähnen, oder prüfe die Berechtigungen des Bots.</value>
+  </data>
+  <data name="Test" xml:space="preserve">
+    <value>Testbenachrichtigung senden</value>
+  </data>
+  <data name="Tested" xml:space="preserve">
+    <value>Der Test wurde veröffentlicht. Tests benachrichtigen niemanden.</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Streamer entfernen</value>
+  </data>
+  <data name="Remove.Confirm" xml:space="preserve">
+    <value>„{0}“ entfernen? Neue Streams werden dann nicht mehr veröffentlicht.</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>**{0}** wurde hinzugefügt. Neue Streams erscheinen in {1}.</value>
+  </data>
+  <data name="Added.WithRoles" xml:space="preserve">
+    <value>**{0}** wurde hinzugefügt. Neue Streams erscheinen in {1} und benachrichtigen {2}.</value>
+  </data>
+  <data name="Added.IsLive" xml:space="preserve">
+    <value>Der Streamer ist gerade live. Dieser Stream wird nicht veröffentlicht, sondern erst der nächste.</value>
+  </data>
+  <data name="Added.IsLive.Title" xml:space="preserve">
+    <value>Bereits live</value>
+  </data>
+  <data name="Added.Website" xml:space="preserve">
+    <value>Der Streamer wurde hinzugefügt.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>Der Streamer wurde entfernt.</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>Der Streamer ist pausiert.</value>
+  </data>
+  <data name="Resumed" xml:space="preserve">
+    <value>Benachrichtigungen gibt es wieder ab dem nächsten Stream.</value>
+  </data>
+  <data name="List.More" xml:space="preserve">
+    <value>… und {0} weitere. Die Website zeigt alle.</value>
+  </data>
+  <data name="Post.Live" xml:space="preserve">
+    <value>{0} ist jetzt live auf Twitch!</value>
+  </data>
+  <data name="Post.Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Post.Started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Post.Watch" xml:space="preserve">
+    <value>Ansehen</value>
+  </data>
+  <data name="Post.Test" xml:space="preserve">
+    <value>Test: Hier steht der Titel des Streams</value>
+  </data>
+  <data name="Audit.twitch.streamer.added" xml:space="preserve">
+    <value>Streamer hinzugefügt</value>
+  </data>
+  <data name="Audit.twitch.streamer.removed" xml:space="preserve">
+    <value>Streamer entfernt</value>
+  </data>
+  <data name="Audit.twitch.streamer.paused" xml:space="preserve">
+    <value>Streamer pausiert</value>
+  </data>
+  <data name="Audit.twitch.streamer.resumed" xml:space="preserve">
+    <value>Streamer fortgesetzt</value>
+  </data>
+  <data name="Audit.twitch.streamer.changed" xml:space="preserve">
+    <value>Streamer geändert</value>
+  </data>
+  <data name="Audit.twitch.streamer.tested" xml:space="preserve">
+    <value>Streamer getestet</value>
+  </data>
+  <data name="Error.twitch.unreachable" xml:space="preserve">
+    <value>Twitch ist zurzeit nicht erreichbar. Bitte versuche es später erneut.</value>
+  </data>
+  <data name="Error.twitch.invalid_credentials" xml:space="preserve">
+    <value>Twitch lehnt den Zugang dieses Bots ab. Der Betreiber des Bots muss die Twitch-Einstellungen prüfen.</value>
+  </data>
+  <data name="Error.twitch.invalid_name" xml:space="preserve">
+    <value>Bitte gib den Namen eines Twitch-Kanals oder seine Adresse ein, zum Beispiel https://www.twitch.tv/name.</value>
+  </data>
+  <data name="Error.twitch.streamer_not_found" xml:space="preserve">
+    <value>Es gibt keinen Twitch-Kanal mit diesem Namen. Wenn der Streamer Sonderzeichen verwendet, gib den Namen aus der Adresse des Kanals ein.</value>
+  </data>
+  <data name="Error.twitch.message_too_long" xml:space="preserve">
+    <value>Der Text darf höchstens {0} Zeichen lang sein.</value>
+  </data>
+  <data name="Error.twitch.already_added" xml:space="preserve">
+    <value>Dieser Streamer erscheint bereits in diesem Kanal.</value>
+  </data>
+  <data name="Error.twitch.too_many_streamers" xml:space="preserve">
+    <value>Dieser Server hat bereits die Höchstzahl von {0} Streamern.</value>
+  </data>
+  <data name="Error.twitch.subscription_not_found" xml:space="preserve">
+    <value>Dieser Streamer wurde nicht hinzugefügt. Bitte wähle einen der Vorschläge.</value>
+  </data>
+  <data name="Statistics.Streamers" xml:space="preserve">
+    <value>Verschiedene Streamer</value>
+  </data>
+  <data name="Statistics.Subscriptions" xml:space="preserve">
+    <value>Auf Servern hinzugefügte Streamer</value>
+  </data>
+  <data name="Statistics.Paused" xml:space="preserve">
+    <value>Davon pausiert</value>
+  </data>
+  <data name="Statistics.Live" xml:space="preserve">
+    <value>Gerade live</value>
+  </data>
+</root>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="Home.Intro" xml:space="preserve">
+    <value>Ein modularer Bot für deinen Discord-Server. Verwalte alles auf der Website oder mit Slash-Befehlen.</value>
+  </data>
+  <data name="Home.Features" xml:space="preserve">
+    <value>Funktionen</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Dokumentation</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard.Open" xml:space="preserve">
+    <value>Dashboard öffnen</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Login.Discord" xml:space="preserve">
+    <value>Mit Discord anmelden</value>
+  </data>
+  <data name="Login.Failed" xml:space="preserve">
+    <value>Die Anmeldung wurde abgebrochen oder hat nicht funktioniert. Bitte versuche es erneut.</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="UserMenu" xml:space="preserve">
+    <value>Benutzermenü</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="AddToServer" xml:space="preserve">
+    <value>Zum Server hinzufügen</value>
+  </data>
+  <data name="LegalNotice" xml:space="preserve">
+    <value>Impressum</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Datenschutzerklärung</value>
+  </data>
+  <data name="SourceCode" xml:space="preserve">
+    <value>Quellcode</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Farbmodus</value>
+  </data>
+  <data name="Theme.auto" xml:space="preserve">
+    <value>Automatisch (wie dein Gerät)</value>
+  </data>
+  <data name="Theme.light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="Theme.dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Theme.Selected" xml:space="preserve">
+    <value>Ausgewählt</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Docs.Intro" xml:space="preserve">
+    <value>Wie du den Bot hinzufügst, wer ihn benutzen darf und was seine Module können.</value>
+  </data>
+  <data name="Docs.getting-started" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
+  <data name="Docs.getting-started.Description" xml:space="preserve">
+    <value>Den Bot hinzufügen und einrichten</value>
+  </data>
+  <data name="Docs.permissions" xml:space="preserve">
+    <value>Berechtigungen</value>
+  </data>
+  <data name="Docs.permissions.Description" xml:space="preserve">
+    <value>Wer auf der Website und in Discord was darf</value>
+  </data>
+  <data name="Docs.Commands" xml:space="preserve">
+    <value>Slash-Befehle</value>
+  </data>
+  <data name="Docs.Command" xml:space="preserve">
+    <value>Befehl</value>
+  </data>
+  <data name="Docs.CommandDescription" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Servers" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Servers.All" xml:space="preserve">
+    <value>Alle Server</value>
+  </data>
+  <data name="Servers.Manage" xml:space="preserve">
+    <value>Verwalten</value>
+  </data>
+  <data name="Servers.Add" xml:space="preserve">
+    <value>Bot hinzufügen</value>
+  </data>
+  <data name="Servers.AddNotAllowed" xml:space="preserve">
+    <value>Der Bot kann zurzeit nicht zu weiteren Servern hinzugefügt werden.</value>
+  </data>
+  <data name="Servers.None" xml:space="preserve">
+    <value>Es gibt keinen Server, den du verwalten kannst. Du brauchst die Berechtigung „Server verwalten“ oder eine Rolle, die ein Administrator für ein Modul freigegeben hat.</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Added.Title" xml:space="preserve">
+    <value>Bot wird hinzugefügt</value>
+  </data>
+  <data name="Added.Waiting" xml:space="preserve">
+    <value>Es wird gewartet, bis der Bot dem Server beigetreten ist …</value>
+  </data>
+  <data name="Added.TimedOut" xml:space="preserve">
+    <value>Der Bot ist dem Server noch nicht beigetreten. Wenn du es in Discord bestätigt hast, sieh gleich noch einmal in der Serverliste nach.</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Modules.None" xml:space="preserve">
+    <value>Es gibt noch keine Module.</value>
+  </data>
+  <data name="Module.On" xml:space="preserve">
+    <value>Eingeschaltet</value>
+  </data>
+  <data name="Module.Off" xml:space="preserve">
+    <value>Ausgeschaltet</value>
+  </data>
+  <data name="Module.TurnedOn" xml:space="preserve">
+    <value>{0} ist jetzt eingeschaltet.</value>
+  </data>
+  <data name="Module.TurnedOff" xml:space="preserve">
+    <value>{0} ist jetzt ausgeschaltet.</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>Mehr erfahren</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Berechtigungen</value>
+  </data>
+  <data name="Permissions.Intro" xml:space="preserve">
+    <value>Mitglieder mit einer ausgewählten Rolle dürfen das gesamte Modul benutzen, auf der Website und über Befehle. Administratoren dürfen immer alle Module benutzen.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings.Profile" xml:space="preserve">
+    <value>Profil des Bots auf diesem Server</value>
+  </data>
+  <data name="Settings.Name" xml:space="preserve">
+    <value>Anzeigename</value>
+  </data>
+  <data name="Settings.Name.Help" xml:space="preserve">
+    <value>Leer lassen, um den normalen Namen zu verwenden.</value>
+  </data>
+  <data name="Settings.Name.NoPermission" xml:space="preserve">
+    <value>Dafür braucht der Bot die Berechtigung „Nickname ändern“.</value>
+  </data>
+  <data name="Settings.AboutMe" xml:space="preserve">
+    <value>Über mich</value>
+  </data>
+  <data name="Settings.AboutMe.Help" xml:space="preserve">
+    <value>Ersetzt auf diesem Server die allgemeine Beschreibung des Bots mitsamt ihren Links. Leer lassen, um die allgemeine Beschreibung zu verwenden.</value>
+  </data>
+  <data name="Settings.Region" xml:space="preserve">
+    <value>Sprache und Zeitzone</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings.Language.Help" xml:space="preserve">
+    <value>Für öffentliche Nachrichten des Bots</value>
+  </data>
+  <data name="Settings.TimeZone" xml:space="preserve">
+    <value>Zeitzone</value>
+  </data>
+  <data name="Settings.TimeZone.Help" xml:space="preserve">
+    <value>Für alle Zeitangaben auf diesem Server</value>
+  </data>
+  <data name="Remove.Section" xml:space="preserve">
+    <value>Gefahrenbereich</value>
+  </data>
+  <data name="Remove.Intro" xml:space="preserve">
+    <value>Der Bot verlässt diesen Server und alle Funktionen enden.</value>
+  </data>
+  <data name="Remove.Button" xml:space="preserve">
+    <value>Bot entfernen</value>
+  </data>
+  <data name="Remove.Title" xml:space="preserve">
+    <value>Bot von {0} entfernen</value>
+  </data>
+  <data name="Module.TurnOff" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="Module.TurnOff.Title" xml:space="preserve">
+    <value>{0} ausschalten?</value>
+  </data>
+  <data name="Module.TurnOff.Activity" xml:space="preserve">
+    <value>Zurzeit aktiv: {0}. Das ruht, bis du das Modul wieder einschaltest. Es wird nichts gelöscht.</value>
+  </data>
+  <data name="Remove.Modules" xml:space="preserve">
+    <value>Diese Module funktionieren dann nicht mehr: {0}</value>
+  </data>
+  <data name="Remove.CannotReturn" xml:space="preserve">
+    <value>Der Bot kann zurzeit nicht zu neuen Servern hinzugefügt werden. Du kannst ihn danach nicht wieder hinzufügen.</value>
+  </data>
+  <data name="Remove.DeleteNow" xml:space="preserve">
+    <value>Alle Daten sofort löschen</value>
+  </data>
+  <data name="Remove.DeleteNow.Help" xml:space="preserve">
+    <value>Alle Einstellungen und Daten dieses Servers werden endgültig gelöscht.</value>
+  </data>
+  <data name="Remove.DeleteLater.Help" xml:space="preserve">
+    <value>Einstellungen und Daten bleiben {0} Tage erhalten, falls der Bot wieder hinzugefügt wird.</value>
+  </data>
+  <data name="Remove.TypeName" xml:space="preserve">
+    <value>Zur Bestätigung „{0}“ eingeben</value>
+  </data>
+  <data name="Remove.Done" xml:space="preserve">
+    <value>Der Bot hat {0} verlassen.</value>
+  </data>
+  <data name="AuditLog" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="AuditLog.Retention" xml:space="preserve">
+    <value>Einträge werden nach {0} Tagen gelöscht.</value>
+  </data>
+  <data name="AuditLog.Empty" xml:space="preserve">
+    <value>Es gibt keine Einträge.</value>
+  </data>
+  <data name="AuditLog.Time" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="AuditLog.User" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="AuditLog.Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="AuditLog.Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="AuditLog.Web" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="AuditLog.Command" xml:space="preserve">
+    <value>Slash-Befehl</value>
+  </data>
+  <data name="TimeZoneNote" xml:space="preserve">
+    <value>Zeitzone: {0}</value>
+  </data>
+  <data name="Audit.module.enabled" xml:space="preserve">
+    <value>Modul eingeschaltet</value>
+  </data>
+  <data name="Audit.module.disabled" xml:space="preserve">
+    <value>Modul ausgeschaltet</value>
+  </data>
+  <data name="Audit.module.roles_changed" xml:space="preserve">
+    <value>Berechtigungen geändert</value>
+  </data>
+  <data name="Audit.settings.changed" xml:space="preserve">
+    <value>Einstellungen geändert</value>
+  </data>
+  <data name="Audit.bot.name_changed" xml:space="preserve">
+    <value>Anzeigename geändert</value>
+  </data>
+  <data name="Audit.bot.about_me_changed" xml:space="preserve">
+    <value>Text „Über mich“ geändert</value>
+  </data>
+  <data name="Audit.bot.removed" xml:space="preserve">
+    <value>Bot entfernt</value>
+  </data>
+  <data name="Audit.Detail.module" xml:space="preserve">
+    <value>Modul</value>
+  </data>
+  <data name="Audit.Detail.added" xml:space="preserve">
+    <value>Hinzugefügt</value>
+  </data>
+  <data name="Audit.Detail.removed" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Audit.Detail.notified" xml:space="preserve">
+    <value>Benachrichtigt</value>
+  </data>
+  <data name="Audit.Detail.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Audit.Detail.language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Audit.Detail.timeZone" xml:space="preserve">
+    <value>Zeitzone</value>
+  </data>
+  <data name="Audit.Detail.title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Audit.Detail.channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Role.Deleted" xml:space="preserve">
+    <value>Gelöschte Rolle</value>
+  </data>
+  <data name="Channel.Hidden" xml:space="preserve">
+    <value>Verborgener Kanal</value>
+  </data>
+  <data name="LegalTexts.Missing" xml:space="preserve">
+    <value>Diese rechtlichen Texte fehlen: {0}. Der Betreiber des Bots kann sie im Ordner „legal“ ergänzen.</value>
+  </data>
+  <data name="LegalTexts.Unfinished" xml:space="preserve">
+    <value>Diese rechtlichen Texte sind noch unfertige Vorlagen: {0}. Der Betreiber des Bots muss sie ausfüllen und den Vorlagenhinweis entfernen.</value>
+  </data>
+  <data name="NotConnected" xml:space="preserve">
+    <value>Der Bot ist zurzeit nicht mit Discord verbunden. Bis die Verbindung wieder steht, funktioniert nicht alles.</value>
+  </data>
+  <data name="Reconnect.Trying" xml:space="preserve">
+    <value>Verbindung unterbrochen. Sie wird wiederhergestellt …</value>
+  </data>
+  <data name="Reconnect.Failed" xml:space="preserve">
+    <value>Die Verbindung konnte nicht wiederhergestellt werden.</value>
+  </data>
+  <data name="Reconnect.Reload" xml:space="preserve">
+    <value>Seite neu laden</value>
+  </data>
+  <data name="Error.403.Title" xml:space="preserve">
+    <value>Nicht erlaubt</value>
+  </data>
+  <data name="Error.403.Text" xml:space="preserve">
+    <value>Du hast dafür keine Berechtigung.</value>
+  </data>
+  <data name="Error.404.Title" xml:space="preserve">
+    <value>Seite nicht gefunden</value>
+  </data>
+  <data name="Error.404.Text" xml:space="preserve">
+    <value>Diese Seite gibt es nicht oder du hast keinen Zugriff darauf.</value>
+  </data>
+  <data name="Error.500.Title" xml:space="preserve">
+    <value>Etwas ist schiefgelaufen</value>
+  </data>
+  <data name="Error.500.Text" xml:space="preserve">
+    <value>Bitte versuche es später noch einmal.</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin-Dashboard</value>
+  </data>
+  <data name="Admin.Intro" xml:space="preserve">
+    <value>Zahlen über diese gesamte Installation. Nur Super-User können diese Seite sehen. Sie zeigt keine Namen oder Inhalte von Servern.</value>
+  </data>
+  <data name="Admin.Servers.Current" xml:space="preserve">
+    <value>Mit dem Bot</value>
+  </data>
+  <data name="Admin.Servers.Recent" xml:space="preserve">
+    <value>Davon in den letzten {0} Tagen hinzugefügt</value>
+  </data>
+  <data name="Admin.Servers.Left" xml:space="preserve">
+    <value>Verlassen, Daten noch nicht gelöscht</value>
+  </data>
+  <data name="Admin.Logins" xml:space="preserve">
+    <value>Anmeldungen</value>
+  </data>
+  <data name="Admin.Logins.Users" xml:space="preserve">
+    <value>Angemeldete Benutzer</value>
+  </data>
+  <data name="Admin.Logins.Sessions" xml:space="preserve">
+    <value>Aktive Sitzungen</value>
+  </data>
+  <data name="Admin.App" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Admin.Connected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="Admin.Disconnected" xml:space="preserve">
+    <value>Nicht verbunden</value>
+  </data>
+  <data name="Admin.StartedAt" xml:space="preserve">
+    <value>Läuft seit</value>
+  </data>
+  <data name="Admin.Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Admin.Modules" xml:space="preserve">
+    <value>Module</value>
+  </data>
+  <data name="Admin.Modules.Note" xml:space="preserve">
+    <value>Die Zahlen enthalten auch Server, die der Bot verlassen hat, bis deren Daten gelöscht sind. Nur „Eingeschaltet“ zählt ausschließlich aktuelle Server.</value>
+  </data>
+  <data name="Admin.Modules.Servers" xml:space="preserve">
+    <value>Eingeschaltet (Server)</value>
+  </data>
+  <data name="Admin.Modules.Failed" xml:space="preserve">
+    <value>Die weiteren Zahlen konnten nicht geladen werden.</value>
+  </data>
+  <data name="Admin.Database" xml:space="preserve">
+    <value>Datenbank</value>
+  </data>
+  <data name="Admin.Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Admin.Connections" xml:space="preserve">
+    <value>Verbindungen</value>
+  </data>
+  <data name="Admin.Connections.Value" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Admin.Table" xml:space="preserve">
+    <value>Tabelle</value>
+  </data>
+  <data name="Admin.Rows" xml:space="preserve">
+    <value>Zeilen (geschätzt)</value>
+  </data>
+</root>

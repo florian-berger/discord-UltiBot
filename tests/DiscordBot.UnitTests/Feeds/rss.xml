@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <atom:link href="https://blog.example.com/feed" rel="self" type="application/rss+xml"/>
+    <title>Tom &amp; Jerry's Blog</title>
+    <link>https://blog.example.com/</link>
+    <description>News</description>
+    <item>
+      <media:title>Not this title</media:title>
+      <title><![CDATA[Newest &#8211; with <em>HTML</em>]]></title>
+      <link>https://blog.example.com/3</link>
+      <guid isPermaLink="false">blog-3</guid>
+      <dc:creator><![CDATA[Ada]]></dc:creator>
+      <pubDate>Wed, 03 Mar 2027 10:00:00 EST</pubDate>
+      <description><![CDATA[<style>p { color: red }</style><p>First&nbsp;paragraph.</p><p>Second <b>one</b><br/>with 1 < 2.</p>]]></description>
+      <content:encoded><![CDATA[<img width="1" height="1" src="https://count.example.com/x.gif"><p>Long</p><img alt="" src="/images/3.png?a=1&amp;b=2">]]></content:encoded>
+    </item>
+    <item>
+      <title>Middle</title>
+      <link>/2</link>
+      <pubDate>Tue, 02 Mar 2027 10:00:00 +0200</pubDate>
+      <media:content url="https://cdn.example.com/2.mp4" type="video/mp4"/>
+      <media:thumbnail url="https://cdn.example.com/2.jpg"/>
+      <content:encoded>Only the content</content:encoded>
+    </item>
+    <item>
+      <title>Oldest</title>
+      <guid>https://blog.example.com/1</guid>
+      <pubDate>Mon, 01 Mar 2027 10:00:00 GMT</pubDate>
+      <enclosure url="https://cdn.example.com/1.png" type="image/png" length="1"/>
+    </item>
+    <item>
+      <title>Oldest, listed twice</title>
+      <guid>https://blog.example.com/1</guid>
+      <pubDate>Mon, 01 Mar 2027 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

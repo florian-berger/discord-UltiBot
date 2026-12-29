@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Module.Name" xml:space="preserve">
+    <value>Announcements</value>
+  </data>
+  <data name="Module.Description" xml:space="preserve">
+    <value>Post formatted announcements in your own name.</value>
+  </data>
+  <data name="Form.Title" xml:space="preserve">
+    <value>New announcement</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Description.Help" xml:space="preserve">
+    <value>Discord formatting such as **bold** works.</value>
+  </data>
+  <data name="Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Link.Help" xml:space="preserve">
+    <value>Optional. Makes the title clickable.</value>
+  </data>
+  <data name="Thumbnail" xml:space="preserve">
+    <value>Thumbnail URL</value>
+  </data>
+  <data name="Thumbnail.Help" xml:space="preserve">
+    <value>Optional. Address of a small image, starting with https://</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Color.Help" xml:space="preserve">
+    <value>Optional. Color of the bar on the left.</value>
+  </data>
+  <data name="Roles.Help" xml:space="preserve">
+    <value>Optional. These roles are mentioned above the announcement and notified.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Preview.Empty" xml:space="preserve">
+    <value>Your announcement appears here as soon as you start writing.</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Send.Confirm" xml:space="preserve">
+    <value>Send this announcement to #{0}?</value>
+  </data>
+  <data name="Send.ConfirmWithRoles" xml:space="preserve">
+    <value>Send this announcement to #{0} and notify {1}?</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Your announcement has been posted in {0}: {1}</value>
+  </data>
+  <data name="Sent.Website" xml:space="preserve">
+    <value>Your announcement has been posted.</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Sent announcements</value>
+  </data>
+  <data name="History.Note" xml:space="preserve">
+    <value>Announcements in channels you cannot see are left out. Entries are deleted after {0} days; the messages in Discord stay.</value>
+  </data>
+  <data name="History.Empty" xml:space="preserve">
+    <value>There are no announcements yet.</value>
+  </data>
+  <data name="History.Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="History.Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="History.Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="History.TimeZone" xml:space="preserve">
+    <value>Time zone: {0}</value>
+  </data>
+  <data name="Audit.announcements.sent" xml:space="preserve">
+    <value>Announcement sent</value>
+  </data>
+  <data name="Error.announcements.title_missing" xml:space="preserve">
+    <value>Please enter a title.</value>
+  </data>
+  <data name="Error.announcements.title_too_long" xml:space="preserve">
+    <value>The title can have at most {0} characters.</value>
+  </data>
+  <data name="Error.announcements.description_missing" xml:space="preserve">
+    <value>Please enter a text.</value>
+  </data>
+  <data name="Error.announcements.description_too_long" xml:space="preserve">
+    <value>The text can have at most {0} characters.</value>
+  </data>
+  <data name="Error.announcements.invalid_link" xml:space="preserve">
+    <value>The link must be a complete address starting with http:// or https://</value>
+  </data>
+  <data name="Error.announcements.invalid_thumbnail" xml:space="preserve">
+    <value>The thumbnail URL must be a complete address starting with https://</value>
+  </data>
+  <data name="Error.announcements.roles_forgotten" xml:space="preserve">
+    <value>The chosen roles are no longer available. Use the command again to notify them, or select "Edit again" to send without a notification.</value>
+  </data>
+  <data name="Error.announcements.invalid_color" xml:space="preserve">
+    <value>The color must look like this: #5865F2</value>
+  </data>
+  <data name="Statistics.Stored" xml:space="preserve">
+    <value>In the history</value>
+  </data>
+  <data name="Statistics.Recent" xml:space="preserve">
+    <value>Of these, in the last {0} days</value>
+  </data>
+</root>

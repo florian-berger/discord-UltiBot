@@ -1,0 +1,26 @@
+@using System.Reflection
+@inject LegalTexts Legal
+@inject IOptions<BotOptions> Options
+@inject IStringLocalizer<WebTexts> Texts
+
+<footer class="site-footer">
+  @if (Legal.Exists(LegalTexts.LegalNotice))
+  {
+    <a href="/legal-notice">@Texts["LegalNotice"]</a>
+  }
+  @if (Legal.Exists(LegalTexts.Privacy))
+  {
+    <a href="/privacy">@Texts["Privacy"]</a>
+  }
+  @if (!string.IsNullOrWhiteSpace(Options.Value.SourceCodeUrl))
+  {
+    <a href="@Options.Value.SourceCodeUrl" rel="noopener">@Texts["SourceCode"]</a>
+  }
+  <span>@Texts["Version", _version]</span>
+</footer>
+
+@code {
+  // Without the commit hash that the SDK appends.
+  private static readonly string _version = typeof(SiteFooter).Assembly
+    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
+}

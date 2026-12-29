@@ -1,0 +1,124 @@
+@page "/dashboard/{GuildId:long}/settings"
+@inject ModuleActivityService Activities
+@inject BotProfileService Profile
+@inject DashboardActions Actions
+@inject IBotIdentity Bot
+@inject IDialogService Dialogs
+@inject GuildSettingsService Settings
+@inject ModuleTexts ModuleTexts
+@inject IStringLocalizer<WebTexts> Texts
+
+<GuildPage GuildId="GuildId" Title="@Texts["Settings"]" AdminOnly="true" Load="LoadAsync">
+  <MudPaper Class="pa-4 mb-6">
+    <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Settings.Profile"]</MudText>
+    <div class="form-row">
+      <MudTextField @bind-Value="_nickname" Label="@Texts["Settings.Name"]" Variant="Variant.Outlined"
+                    MaxLength="BotProfileService.MaxNicknameLength" Placeholder="@Bot.Name" Immediate="true"
+                    Disabled="@(_saving || !_canChangeNickname)"
+                    HelperText="@Texts[_canChangeNickname ? "Settings.Name.Help" : "Settings.Name.NoPermission"]" />
+      <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_saving || !_canChangeNickname)"
+                 OnClick="@(() => SaveAsync(actor => Profile.SetNicknameAsync(actor, _nickname)))">
+        @Texts["Save"]
+      </MudButton>
+    </div>
+    <div class="form-row mt-4">
+      <MudTextField @bind-Value="_aboutMe" Label="@Texts["Settings.AboutMe"]" Variant="Variant.Outlined" Lines="4"
+                    Counter="BotProfileService.MaxAboutMeLength" MaxLength="BotProfileService.MaxAboutMeLength"
+                    Immediate="true" Disabled="_saving" HelperText="@Texts["Settings.AboutMe.Help"]" />
+      <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_saving"
+                 OnClick="@(() => SaveAsync(actor => Profile.SetAboutMeAsync(actor, _aboutMe)))">
+        @Texts["Save"]
+      </MudButton>
+    </div>
+  </MudPaper>
+
+  <MudPaper Class="pa-4 mb-6">
+    <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Settings.Region"]</MudText>
+    <div class="form-row">
+      <MudSelect T="string" @bind-Value="_language" Label="@Texts["Settings.Language"]" Variant="Variant.Outlined"
+                 Disabled="_saving" HelperText="@Texts["Settings.Language.Help"]"
+                 ToStringFunc="@(code => SupportedLanguages.Find(code)?.NativeName ?? "")">
+        @foreach (var language in SupportedLanguages.All)
+        {
+          <MudSelectItem T="string" Value="language.Code">@language.NativeName</MudSelectItem>
+        }
+      </MudSelect>
+      <MudAutocomplete T="string" @bind-Value="_timeZone" Label="@Texts["Settings.TimeZone"]" Strict="true"
+                       Variant="Variant.Outlined" SearchFunc="SearchTimeZones" MaxItems="null" Disabled="_saving"
+                       HelperText="@Texts["Settings.TimeZone.Help"]" ResetValueOnEmptyText="false" />
+      <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_saving"
+                 OnClick="@(() => SaveAsync(actor => Settings.UpdateAsync(actor, _language, _timeZone ?? "")))">
+        @Texts["Save"]
+      </MudButton>
+    </div>
+  </MudPaper>
+
+  <MudPaper Class="pa-4 danger-zone" Outlined="true">
+    <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-3">@Texts["Remove.Section"]</MudText>
+    <div class="form-row">
+      <MudText>@Texts["Remove.Intro"]</MudText>
+      <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="() => OpenRemoveDialogAsync(context)">
+        @Texts["Remove.Button"]
+      </MudButton>
+    </div>
+  </MudPaper>
+</GuildPage>
+
+@code {
+  private string? _nickname;
+  private string? _aboutMe;
+  private bool _canChangeNickname;
+  private string _language = "";
+  private string? _timeZone;
+  private bool _saving;
+
+  [Parameter] public long GuildId { get; set; }
+
+  private async Task LoadAsync(GuildAccess access)
+  {
+    if ((await Profile.GetAsync(access.Actor)).Value is { } profile)
+    {
+      _nickname = profile.Nickname;
+      _aboutMe = profile.AboutMe;
+      _canChangeNickname = profile.CanChangeNickname;
+    }
+
+    var settings = await Settings.GetAsync(access.Guild.Id);
+    _language = settings.Language.Code;
+    _timeZone = TimeZones.ToIanaId(settings.TimeZone);
+  }
+
+  private async Task SaveAsync(Func<Actor, Task<Result>> save)
+  {
+    _saving = true;
+    await Actions.RunAsync((ulong)GuildId, save, Texts["Saved"]);
+    _saving = false;
+  }
+
+  private static Task<IEnumerable<string>> SearchTimeZones(string? text, CancellationToken cancellationToken)
+  {
+    // "new york" also finds "America/New_York".
+    var search = text?.Trim().Replace(' ', '_') ?? "";
+    return Task.FromResult(TimeZones.All.Where(id => id.Contains(search, StringComparison.OrdinalIgnoreCase)));
+  }
+
+  private async Task OpenRemoveDialogAsync(GuildAccess access)
+  {
+    var activities = await Activities.GetAsync(access.Actor);
+    await Dialogs.ShowAsync<RemoveBotDialog>(
+      Texts["Remove.Title", access.Guild.Name],
+      new DialogParameters<RemoveBotDialog>
+      {
+        { dialog => dialog.Guild, access.Guild },
+        {
+          dialog => dialog.ActiveModules,
+          access.Modules.Where(module => access.EnabledModuleIds.Contains(module.Id))
+            .Select(module => activities.TryGetValue(module.Id, out var activity)
+              ? $"{ModuleTexts.Name(module)} ({activity})"
+              : ModuleTexts.Name(module))
+            .ToList()
+        },
+      },
+      new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true });
+  }
+}
