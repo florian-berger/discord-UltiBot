@@ -1,5 +1,10 @@
 # Discord Bot
 
+![GitHub License](https://img.shields.io/github/license/florian-berger/discord-UltiBot?style=for-the-badge)
+![GitHub branch check runs](https://img.shields.io/github/check-runs/florian-berger/discord-UltiBot/main?nameFilter=test&style=for-the-badge&label=Tests)
+[![Issues](https://img.shields.io/github/issues/florian-berger/discord-UltiBot?style=for-the-badge)](https://github.com/florian-berger/discord-UltiBot/issues)
+[![Discord](https://img.shields.io/discord/302523634075828226?label=My%20Discord&logo=discord&style=for-the-badge)](https://ultgmng.de/discord)
+
 A self-hostable, modular Discord bot with a web dashboard.
 
 - **Announcements:** formatted messages with a preview, written on the website or in Discord
