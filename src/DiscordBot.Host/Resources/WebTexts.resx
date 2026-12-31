@@ -141,6 +141,12 @@
   <data name="Modules.None" xml:space="preserve">
     <value>There are no modules yet.</value>
   </data>
+  <data name="Modules.NoneEnabled.Admin" xml:space="preserve">
+    <value>Activate a module</value>
+  </data>
+  <data name="Modules.NoneEnabled.Member" xml:space="preserve">
+    <value>Ask your admin to activate a module</value>
+  </data>
   <data name="Module.On" xml:space="preserve">
     <value>On</value>
   </data>

@@ -66,13 +66,20 @@
 
   @if (_access is { } access)
   {
+    var enabledModules = access.Modules.Where(module => access.EnabledModuleIds.Contains(module.Id)).ToList();
     <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Breakpoint="Breakpoint.Md" Elevation="1">
       <MudNavMenu Class="pt-2">
         <MudNavLink Href="@Link("")" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">
           @Texts["Overview"]
         </MudNavLink>
         <MudDivider Class="my-2" />
-        @foreach (var module in access.Modules.Where(module => access.EnabledModuleIds.Contains(module.Id)))
+        @if (enabledModules.Count == 0)
+        {
+          <MudText Typo="Typo.body2" Class="px-4 py-2 mud-text-secondary">
+            <em>@Texts[access.IsAdmin ? "Modules.NoneEnabled.Admin" : "Modules.NoneEnabled.Member"]</em>
+          </MudText>
+        }
+        @foreach (var module in enabledModules)
         {
           <MudNavLink @key="module.Id" Href="@Link($"/{module.Id}")" Icon="@module.Module.Descriptor.Icon">
             @ModuleTexts.Name(module)
