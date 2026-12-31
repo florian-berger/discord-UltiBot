@@ -88,6 +88,14 @@ public sealed class GuildAdministrationTests(PostgreSqlFixture database)
         bot.Discord.ActionResult = Result.Success;
         Assert.True((await profile.SetAboutMeAsync(TestBot.Admin(), "Line 1\r\nLine 2")).Succeeded);
         Assert.Equal("Line 1\nLine 2", bot.Discord.AboutMe);
+        var details = await bot.QueryAsync(context => context.AuditLog
+            .Where(entry => entry.Action == "bot.about_me_changed")
+            .Select(entry => entry.Details)
+            .SingleAsync());
+        using (var json = System.Text.Json.JsonDocument.Parse(details!))
+        {
+            Assert.Equal("Line 1\nLine 2", json.RootElement.GetProperty("text").GetString());
+        }
 
         bot.Discord.AboutMe = null;
         await profile.RestoreAsync(TestBot.GuildId);

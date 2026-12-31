@@ -324,6 +324,9 @@
   <data name="Audit.Detail.name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="Audit.Detail.text" xml:space="preserve">
+    <value>Text</value>
+  </data>
   <data name="Audit.Detail.language" xml:space="preserve">
     <value>Language</value>
   </data>

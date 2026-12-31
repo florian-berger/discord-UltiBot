@@ -119,7 +119,7 @@ public sealed class BotProfileService(
 
         guild.BotAboutMe = aboutMe;
         await context.SaveChangesAsync(cancellationToken);
-        await auditLog.RecordAsync(actor, "bot.about_me_changed", cancellationToken: cancellationToken);
+        await auditLog.RecordAsync(actor, "bot.about_me_changed", new { text = aboutMe }, cancellationToken);
         return Result.Success;
     }
 
