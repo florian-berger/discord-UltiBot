@@ -46,7 +46,7 @@ public sealed class AdminDashboardTests(PostgreSqlFixture database)
     }
 
     [Fact]
-    public async Task Super_users_see_numbers_but_no_servers()
+    public async Task Super_users_see_numbers_but_no_servers_of_others()
     {
         await using var bot = await StartAsync("5, 1");
         using var browser = await bot.LogInAsync();
@@ -56,9 +56,14 @@ public sealed class AdminDashboardTests(PostgreSqlFixture database)
         Assert.Contains("Admin-Dashboard", html);
         Assert.Contains("PostgreSQL", html);
         Assert.Contains("core.guilds", html);
-        // Not even those the user manages, which other pages show in the menu.
-        Assert.DoesNotContain("Guild 10", html);
-        Assert.DoesNotContain("/dashboard/10", html);
+        // The menu lists the servers of the user, as on other pages.
+        Assert.Contains("href=\"/dashboard/100\"", html);
+        foreach (var other in new[] { 101, 102 })
+        {
+            Assert.DoesNotContain($"Guild {other}", html);
+            Assert.DoesNotContain($"/dashboard/{other}", html);
+        }
+
         var servers = await browser.GetStringAsync("/dashboard");
         Assert.Contains("Guild 100", servers);
         Assert.Contains($"href=\"{Page}\"", servers);

@@ -158,14 +158,10 @@
     _access = user.GetUserId() is { } userId && FindGuildId() is { } guildId
       ? await Access.FindAsync(guildId, userId)
       : null;
-    // The admin dashboard shows no names of servers, not even in the menu.
-    _servers = IsAdminDashboard() ? [] : (await Servers.GetAsync(user)).Value?.Manage ?? [];
+    _servers = (await Servers.GetAsync(user)).Value?.Manage ?? [];
   }
 
   private ulong? FindGuildId() => DashboardAddress.FindGuildId(Navigation.ToBaseRelativePath(Navigation.Uri));
-
-  private bool IsAdminDashboard() =>
-    new Uri(Navigation.Uri).AbsolutePath.Trim('/').Equals(AdminPath, StringComparison.OrdinalIgnoreCase);
 
   private string Link(string page) => $"/dashboard/{_access!.Guild.Id}{page}";
 
