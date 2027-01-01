@@ -507,7 +507,8 @@ public sealed class FakeTwitch : HttpMessageHandler
 public sealed class MutableTime : TimeProvider
 {
     // PostgreSQL stores microseconds, so start without smaller parts.
-    public DateTimeOffset Now { get; set; } = new(2027, 1, 1, 12, 0, 0, TimeSpan.Zero);
+    // The test browser expires cookies by the real clock, so this must stay in the future.
+    public DateTimeOffset Now { get; set; } = new(2100, 1, 1, 12, 0, 0, TimeSpan.Zero);
 
     public override DateTimeOffset GetUtcNow() => Now;
 }
