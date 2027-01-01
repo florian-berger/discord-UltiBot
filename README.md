@@ -1,4 +1,5 @@
-# Discord Bot
+# Discord Bot ![GitHub Release](https://img.shields.io/github/v/release/florian-berger/discord-UltiBot?label=Latest%20version&style=for-the-badge)
+
 
 ![GitHub License](https://img.shields.io/github/license/florian-berger/discord-UltiBot?style=for-the-badge)
 ![GitHub branch check runs](https://img.shields.io/github/check-runs/florian-berger/discord-UltiBot/main?nameFilter=test&style=for-the-badge&label=Tests)
