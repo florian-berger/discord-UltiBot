@@ -14,8 +14,6 @@ A self-hostable, modular Discord bot with a web dashboard.
 
 Every module can be turned on for each server, and administrators choose which roles may use it. Everything works on the website and with slash commands, in English and German.
 
-> **In development.** There is no release yet, and no image has been published. Until then, use the command under [Development](#development).
-
 ## Self-hosting
 
 You need Docker with Compose 2.24 or newer. The source code is not necessary.
