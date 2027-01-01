@@ -133,7 +133,7 @@
                   <tr @key="participant.UserId">
                     <td class="feed-name">@(participant.Name ?? Texts["Name.Unknown"])</td>
                     <td>@participant.UserId</td>
-                    <td>@Format(participant.EnteredAt)</td>
+                    <td>@Format(participant.EnteredAt, "G")</td>
                   </tr>
                 }
               </tbody>
@@ -234,5 +234,6 @@
     return Result.Success;
   }
 
-  private string Format(DateTimeOffset time) => TimeZoneInfo.ConvertTime(time, _timeZone).ToString("g");
+  private string Format(DateTimeOffset time, string format = "g") =>
+    TimeZoneInfo.ConvertTime(time, _timeZone).ToString(format);
 }

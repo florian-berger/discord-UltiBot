@@ -616,6 +616,19 @@ public sealed class RaffleTests(PostgreSqlFixture database)
     }
 
     [Fact]
+    public async Task The_page_shows_the_seconds_of_an_entry()
+    {
+        await using var bot = await StartAsync();
+        var id = await CreateAsync(bot);
+        bot.Time.Now += TimeSpan.FromSeconds(42);
+        await EnterAsync(bot, id, 101);
+        bot.Discord.MemberRoles = [TestBot.AdminRoleId];
+        using var browser = await bot.LogInAsync();
+
+        Assert.Contains(":00:42", await browser.GetStringAsync($"/dashboard/{TestBot.GuildId}/raffles/{id}"));
+    }
+
+    [Fact]
     public async Task All_pages_can_be_opened()
     {
         await using var bot = await StartAsync();
